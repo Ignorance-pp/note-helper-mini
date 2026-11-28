@@ -1,0 +1,257 @@
+page {
+  background: #F6F9FC;
+}
+
+.container {
+  padding: 40rpx 32rpx 80rpx;
+}
+
+/* 用户卡片 */
+.user-card {
+  background: linear-gradient(135deg, #1166db 0%, #4d94ff 100%);
+  border-radius: 32rpx;
+  padding: 56rpx 40rpx;
+  color: #ffffff;
+  margin-bottom: 40rpx;
+  box-shadow: 0 12rpx 32rpx rgba(17, 102, 219, 0.25);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  margin-bottom: 40rpx;
+}
+
+.avatar-circle {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  backdrop-filter: blur(10rpx);
+}
+
+.user-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-row {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 24rpx 32rpx;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 菜单组 */
+.menu-group {
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(17, 102, 219, 0.04);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 32rpx;
+  position: relative;
+  transition: background 0.15s;
+}
+
+.menu-item:active {
+  background: #F6F9FC;
+}
+
+.menu-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 108rpx;
+  right: 32rpx;
+  bottom: 0;
+  height: 1rpx;
+  background: #eef2f7;
+}
+
+.menu-icon-box {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 16rpx;
+  background: #eaf3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.menu-icon-box.danger {
+  background: #fce4ec;
+}
+
+.menu-icon-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.icon-note {
+  width: 26rpx;
+  height: 32rpx;
+  border: 3rpx solid #1166db;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.icon-note::before,
+.icon-note::after {
+  content: '';
+  position: absolute;
+  left: 4rpx;
+  right: 4rpx;
+  height: 3rpx;
+  background: #1166db;
+}
+
+.icon-note::before {
+  top: 8rpx;
+}
+
+.icon-note::after {
+  top: 18rpx;
+}
+
+.icon-share {
+  width: 26rpx;
+  height: 26rpx;
+  position: relative;
+}
+
+.icon-share::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8rpx;
+  height: 8rpx;
+  border: 3rpx solid #1166db;
+  border-radius: 50%;
+}
+
+.icon-share::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22rpx;
+  height: 14rpx;
+  border: 3rpx solid #1166db;
+  border-radius: 6rpx 6rpx 2rpx 2rpx;
+  border-top: none;
+}
+
+.icon-stat {
+  width: 26rpx;
+  height: 26rpx;
+  display: flex;
+  align-items: flex-end;
+  gap: 3rpx;
+}
+
+.icon-stat::before,
+.icon-stat::after {
+  content: '';
+  background: #1166db;
+  border-radius: 2rpx;
+  flex: 1;
+}
+
+.icon-stat::before {
+  height: 60%;
+}
+
+.icon-stat::after {
+  height: 100%;
+}
+
+.icon-logout {
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid #ef4444;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-logout::before {
+  content: '';
+  position: absolute;
+  top: -3rpx;
+  right: -6rpx;
+  width: 8rpx;
+  height: 32rpx;
+  background: #fce4ec;
+}
+
+.icon-logout::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -2rpx;
+  transform: translateY(-50%);
+  width: 12rpx;
+  height: 3rpx;
+  background: #ef4444;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.menu-text.danger {
+  color: #ef4444;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #d1d5db;
+  font-weight: 300;
+}

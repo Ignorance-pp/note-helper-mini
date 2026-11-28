@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="page-header">
+    <text class="page-title">我的笔记</text>
+    <text class="page-subtitle">{{noteCount}} / {{totalCount}}</text>
+  </view>
+
+  <!-- 课程分类 -->
+  <scroll-view class="course-tabs" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view 
+      class="course-tab {{selectedCourseId === item.id ? 'active' : ''}}"
+      wx:for="{{courses}}" 
+      wx:key="id"
+      bindtap="handleCourseSelect"
+      data-id="{{item.id}}">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <view class="search-icon"></view>
+    <input 
+      class="search-input" 
+      placeholder="搜索笔记标题或内容" 
+      placeholder-class="input-placeholder"
+      bindinput="handleSearchInput"
+      confirm-type="search"
+    />
+  </view>
+  
+  <!-- 笔记列表 -->
+  <view class="note-list">
+    <view class="note-card" wx:for="{{filteredNotes}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="note-title">{{item.title}}</view>
+      <view class="note-meta">
+        <view class="meta-left">
+          <text class="meta-text">{{item.createTime}}</text>
+          <text class="course-tag" wx:if="{{item.courseName}}">{{item.courseName}}</text>
+        </view>
+        <text class="ai-tag" wx:if="{{item.aiGenerated == 1}}">AI生成</text>
+      </view>
+      <view class="delete-btn" catchtap="deleteNote" data-id="{{item.id}}">
+        <text class="delete-icon">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredNotes.length === 0}}" class="empty-state">
+    <view class="empty-icon"></view>
+    <text class="empty-title">
+      {{searchKeyword ? '没有找到匹配的笔记' : (selectedCourseId !== null ? '该课程下还没有笔记' : '还没有笔记')}}
+    </text>
+    <text class="empty-desc">
+      {{searchKeyword ? '试试其他关键词' : '去首页拍照生成你的第一篇笔记吧'}}
+    </text>
+  </view>
+</view>

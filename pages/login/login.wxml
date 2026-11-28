@@ -1,0 +1,38 @@
+<view class="login-page">
+  <view class="login-header">
+    <view class="logo-box">
+      <view class="logo-inner">N</view>
+    </view>
+    <text class="login-title">课堂笔记助手</text>
+    <text class="login-subtitle">AI 智能学习伴侣</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入用户名" 
+        placeholder-class="form-placeholder"
+        bindinput="handleUsername" 
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入密码" 
+        placeholder-class="form-placeholder"
+        password 
+        bindinput="handlePassword" 
+      />
+    </view>
+
+    <button class="btn-primary login-btn" bindtap="doLogin">登录</button>
+    <view class="register-link" bindtap="goToRegister">
+      <text>还没有账号？</text>
+      <text class="link-text">立即注册</text>
+    </view>
+  </view>
+</view>

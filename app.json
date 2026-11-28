@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/notes/notes",
+    "pages/community/community",
+    "pages/stat/stat",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/share/share",
+    "pages/shared-note/shared-note"
+  ],
+  "tabBar": {
+    "color": "#9aa5b5",
+    "selectedColor": "#1166db",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "AI助手",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_active.png"
+      },
+      {
+        "pagePath": "pages/notes/notes",
+        "text": "笔记库",
+        "iconPath": "images/note.png",
+        "selectedIconPath": "images/note_active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "学习社区",
+        "iconPath": "images/community.png",
+        "selectedIconPath": "images/community_active.png"
+      },
+      {
+        "pagePath": "pages/stat/stat",
+        "text": "学习进度",
+        "iconPath": "images/stat.png",
+        "selectedIconPath": "images/stat_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user_active.png"
+      }
+    ]
+  }
+}

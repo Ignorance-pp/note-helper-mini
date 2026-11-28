@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-num">{{totalNotes}}</text>
+      <text class="stat-label">总笔记</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{thisMonthNotes}}</text>
+      <text class="stat-label">本月新增</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{continuousDays}}</text>
+      <text class="stat-label">连续学习</text>
+    </view>
+  </view>
+
+  <!-- 近7天趋势 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">近 7 天学习趋势</text>
+    </view>
+    <view class="trend-chart">
+      <view class="trend-bar" wx:for="{{trendData}}" wx:key="date">
+        <view class="bar-value">{{item.count}}</view>
+        <view class="bar" style="height: {{item.count * 10 + 20 + 'rpx'}}"></view>
+        <text class="bar-label">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习日历 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">本月学习日历</text>
+    </view>
+    <view class="calendar-grid">
+      <view class="day-label" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+      <view class="day-cell {{item.hasNote ? 'has-note' : ''}}" 
+            wx:for="{{calendarDays}}" wx:key="index">
+        {{item.day}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程分布 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">课程笔记分布</text>
+    </view>
+    <view class="course-list">
+      <view class="course-item" wx:for="{{courseDistribution}}" wx:key="name">
+        <text class="course-name">{{item.name}}</text>
+        <view class="course-bar-bg">
+          <view class="course-bar" style="width: {{item.percent + '%'}}"></view>
+        </view>
+        <text class="course-count">{{item.count}}</text>
+      </view>
+      <view wx:if="{{courseDistribution.length === 0}}" class="empty-tip">
+        <text>暂无课程笔记数据</text>
+      </view>
+    </view>
+  </view>
+</view>

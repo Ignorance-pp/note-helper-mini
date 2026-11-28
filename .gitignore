@@ -1,0 +1,9 @@
+# 依赖包
+node_modules/
+miniprogram_npm/
+
+# 微信开发者工具私有配置（包含你的本地路径设置）
+project.private.config.json
+
+# 系统缓存
+.DS_Store

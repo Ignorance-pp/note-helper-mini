@@ -1,0 +1,374 @@
+page {
+  background: #F6F9FC;
+  height: 100vh;
+}
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F6F9FC;
+}
+
+/* 顶部导航 */
+.chat-header {
+  padding: 40rpx 32rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.5rpx;
+}
+
+.header-subtitle {
+  font-size: 22rpx;
+  color: #9aa5b5;
+  margin-top: 4rpx;
+}
+
+.header-btn {
+  padding: 12rpx 32rpx;
+  border-radius: 9999rpx;
+  background: #f0f5fb;
+  color: #1166db;
+  font-size: 26rpx;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.header-btn.active {
+  background: #1166db;
+  color: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(17, 102, 219, 0.25);
+}
+
+/* 对话区 */
+.chat-content {
+  flex: 1;
+  padding: 32rpx;
+  overflow-y: scroll;
+  box-sizing: border-box;
+}
+
+/* 欢迎卡片 */
+.welcome-banner {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(17, 102, 219, 0.04);
+}
+
+.welcome-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1166db 0%, #4d94ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(17, 102, 219, 0.2);
+}
+
+.icon-text {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+}
+
+.welcome-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8rpx;
+}
+
+.welcome-desc {
+  font-size: 24rpx;
+  color: #9aa5b5;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 消息气泡 */
+.msg-row {
+  display: flex;
+  margin-bottom: 32rpx;
+  align-items: flex-start;
+}
+
+.user-msg {
+  justify-content: flex-end;
+}
+
+.ai-msg {
+  justify-content: flex-start;
+}
+
+/* ✅ user 消息容器（图片 + 文字垂直排列） */
+.user-msg-content {
+  max-width: 76%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+/* ✅ 消息中的图片列表 */
+.msg-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  justify-content: flex-end;
+}
+
+.msg-image-item {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #eef2f7;
+}
+
+.msg-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1166db 0%, #4d94ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.15);
+}
+
+.avatar-text {
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.bubble {
+  max-width: 76%;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.user-bubble {
+  background: #1166db;
+  color: #ffffff;
+  border-top-right-radius: 6rpx;
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.15);
+}
+
+.ai-bubble {
+  background: #ffffff;
+  color: #1a1a1a;
+  border-top-left-radius: 6rpx;
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.04);
+}
+
+/* 底部输入区 */
+.chat-input-area {
+  padding: 24rpx 32rpx 40rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #eef2f7;
+  flex-shrink: 0;
+}
+
+/* 多图预览区 */
+.attachment-preview {
+  background: #F6F9FC;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.preview-scroll {
+  white-space: nowrap;
+  width: 100%;
+  margin-bottom: 16rpx;
+}
+
+.preview-item {
+  display: inline-block;
+  position: relative;
+  width: 140rpx;
+  height: 140rpx;
+  margin-right: 16rpx;
+  vertical-align: middle;
+}
+
+.preview-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-close {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.preview-close-icon {
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.preview-add {
+  display: inline-block;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  border: 2rpx dashed #b8c2cc;
+  background: #ffffff;
+  text-align: center;
+  line-height: 140rpx;
+  vertical-align: middle;
+  margin-right: 16rpx;
+}
+
+.preview-add-icon {
+  font-size: 56rpx;
+  color: #9aa5b5;
+  font-weight: 300;
+}
+
+.preview-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8rpx;
+}
+
+.preview-tip {
+  font-size: 26rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.preview-hint {
+  font-size: 24rpx;
+  color: #1166db;
+  font-weight: 500;
+}
+
+/* 输入行 */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.attach-btn {
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #f0f5fb;
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.attach-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.attach-text {
+  font-size: 26rpx;
+  color: #1166db;
+  font-weight: 500;
+}
+
+.chat-input {
+  flex: 1;
+  height: 88rpx;
+  background: #F6F9FC;
+  border-radius: 9999rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+
+.input-placeholder {
+  color: #b8c2cc;
+}
+
+.send-btn {
+  height: 88rpx;
+  padding: 0 40rpx;
+  background: #1166db;
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(17, 102, 219, 0.2);
+}
+
+.send-text {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+/* ✅ 新增：快捷模板样式 */
+.quick-prompts {
+  white-space: nowrap;
+  width: 100%;
+  margin-bottom: 16rpx;
+}
+.prompt-chip {
+  display: inline-block;
+  background: #eaf3ff;
+  color: #1166db;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 9999rpx;
+  margin-right: 16rpx;
+  font-weight: 500;
+}
+.prompt-chip:active {
+  background: #d1e5ff;
+}

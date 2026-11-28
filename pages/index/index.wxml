@@ -1,0 +1,99 @@
+<view class="chat-page">
+  <!-- 顶部导航 -->
+  <view class="chat-header">
+    <view class="header-left">
+      <text class="header-title">AI 讲解助手</text>
+      <text class="header-subtitle">拍照提问，一键生成笔记</text>
+    </view>
+    <view class="header-btn {{messages.length > 0 ? 'active' : ''}}" bindtap="endAndSaveConversation">
+      <text>{{messages.length > 0 ? '生成笔记' : '开始'}}</text>
+    </view>
+  </view>
+
+  <!-- 对话区 -->
+  <scroll-view class="chat-content" scroll-y="true" scroll-with-animation="true">
+    <view class="welcome-banner">
+      <view class="welcome-icon">
+        <text class="icon-text">AI</text>
+      </view>
+      <text class="welcome-title">你好，我是你的学习助手</text>
+      <text class="welcome-desc">点击下方按钮上传图片，输入问题向我提问</text>
+    </view>
+
+    <block wx:for="{{messages}}" wx:key="index">
+      <!--  user 消息：可能带图片 -->
+      <view wx:if="{{item.type === 'user'}}" class="msg-row user-msg">
+        <view class="user-msg-content">
+          <!-- 图片列表 -->
+          <view class="msg-images" wx:if="{{item.images && item.images.length > 0}}">
+            <view class="msg-image-item" wx:for="{{item.images}}" wx:for-item="img" wx:for-index="imgIdx" wx:key="imgIdx"
+                  bindtap="previewMessageImage" data-msg-index="{{index}}" data-img-index="{{imgIdx}}">
+              <image class="msg-image" src="{{img}}" mode="aspectFill"></image>
+            </view>
+          </view>
+          <!-- 文字内容 -->
+          <view class="bubble user-bubble" wx:if="{{item.content}}">{{item.content}}</view>
+        </view>
+      </view>
+      
+            <!-- ai 消息 -->
+            <view wx:else class="msg-row ai-msg">
+        <view class="avatar">
+          <text class="avatar-text">AI</text>
+        </view>
+        <view class="bubble ai-bubble">
+          <!-- ✅ 使用 rich-text 渲染 Markdown 格式 -->
+          <rich-text nodes="{{item.parsedContent || item.content}}"></rich-text>
+        </view>
+      </view>
+    </block>
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+  
+  <!-- 底部输入区 -->
+  <view class="chat-input-area">
+    <!-- ✅ 新增：快捷提问模板 -->
+    <scroll-view class="quick-prompts" scroll-x="true" show-scrollbar="false">
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">📝 总结重点</view>
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">📚 结合笔记解释</view>
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">❓ 出题考我</view>
+    </scroll-view>
+    <!--  多图预览区（横向滚动） -->
+    <view class="attachment-preview" wx:if="{{imagePaths.length > 0}}">
+      <scroll-view class="preview-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="preview-item" wx:for="{{imagePaths}}" wx:key="index">
+          <image class="preview-img" src="{{item}}" mode="aspectFill"></image>
+          <view class="preview-close" catchtap="removeImage" data-index="{{index}}">
+            <text class="preview-close-icon">×</text>
+          </view>
+        </view>
+        <view class="preview-add" bindtap="takePhoto" wx:if="{{imagePaths.length < 9}}">
+          <text class="preview-add-icon">+</text>
+        </view>
+      </scroll-view>
+      <view class="preview-info">
+        <text class="preview-tip">已选 {{imagePaths.length}} 张图片</text>
+        <text class="preview-hint" bindtap="clearImage">清空</text>
+      </view>
+    </view>
+
+    <view class="input-row">
+      <view class="attach-btn" bindtap="takePhoto">
+        <image class="attach-img" src="/images/icons/camera.png" mode="aspectFit"></image>
+        <text class="attach-text">拍照</text>
+      </view>
+      <input 
+        class="chat-input" 
+        placeholder="{{imagePaths.length > 0 ? '输入问题...' : '输入问题或上传图片...'}}" 
+        placeholder-class="input-placeholder"
+        bindinput="handleQuestionInput" 
+        value="{{question}}"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+      />
+      <view class="send-btn" bindtap="sendMessage">
+        <text class="send-text">发送</text>
+      </view>
+    </view>
+  </view>
+</view>

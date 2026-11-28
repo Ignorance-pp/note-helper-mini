@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 顶部 -->
+  <view class="page-header">
+    <text class="page-title">学习社区</text>
+    <text class="page-subtitle">{{filteredNotes.length}} 篇公开笔记</text>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-box">
+    <view class="search-icon"></view>
+    <input 
+      class="search-input" 
+      placeholder="搜索笔记标题、内容或作者" 
+      placeholder-class="input-placeholder"
+      bindinput="handleSearchInput"
+      confirm-type="search"
+    />
+  </view>
+
+  <!-- 笔记列表 -->
+  <view class="note-list">
+    <view class="note-card" wx:for="{{filteredNotes}}" wx:key="shareId" 
+          bindtap="goToDetail" data-code="{{item.shareCode}}">
+      <view class="author-row">
+        <view class="author-avatar">{{item.authorAvatar}}</view>
+        <view class="author-info">
+          <text class="author-name">{{item.authorName}}</text>
+          <text class="publish-time">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="note-title">{{item.title}}</view>
+      <view class="note-preview">{{item.content}}</view>
+      <view class="note-footer">
+        <image class="view-icon" src="/images/icons/eye.png" mode="aspectFit"></image>
+        <text class="view-count">{{item.viewCount || 0}} 次浏览</text>
+        <text class="read-more">查看详情 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore && filteredNotes.length > 0}}" bindtap="loadMore">
+    <text>加载更多</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && filteredNotes.length === 0}}">
+    <view class="empty-icon"></view>
+    <text class="empty-title">还没有公开的笔记</text>
+    <text class="empty-desc">去笔记库分享你的第一篇笔记</text>
+    <button class="btn-primary" bindtap="goToNotes">去笔记库</button>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="state-view" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="state-text">加载中</text>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="state-view" wx:elif="{{showLoginTip}}">
+    <view class="state-icon-lock"></view>
+    <text class="state-title">请先登录</text>
+    <text class="state-desc">登录后即可查看分享的笔记</text>
+    <button class="btn-primary state-btn" bindtap="goToLogin">去登录</button>
+    <button class="btn-secondary state-btn" bindtap="goToHome">返回首页</button>
+  </view>
+
+  <!-- 错误 -->
+  <view class="state-view" wx:elif="{{error}}">
+    <view class="state-icon-error"></view>
+    <text class="state-title">{{error}}</text>
+    <button class="btn-secondary state-btn" bindtap="goToHome">返回首页</button>
+  </view>
+
+  <!-- 内容 -->
+  <view class="note-wrapper" wx:else>
+    <view class="note-header">
+      <view class="header-tag">分享的笔记</view>
+      <text class="author-text">来自 {{note.author || '匿名用户'}}</text>
+    </view>
+
+    <view class="title-section">
+      <text class="note-title">{{note.title}}</text>
+      <view class="title-meta">
+        <text class="meta-item">{{note.createTime || '未知时间'}}</text>
+        <text class="meta-divider" wx:if="{{note.courseName}}">·</text>
+        <text class="meta-item" wx:if="{{note.courseName}}">{{note.courseName}}</text>
+      </view>
+    </view>
+
+    <view class="content-card">
+      <text class="content-text" user-select="true">{{note.content || '暂无内容'}}</text>
+    </view>
+
+    <button class="btn-secondary" bindtap="goToHome">去我的笔记</button>
+
+    <view class="footer-note">
+      <text>来自课堂笔记助手 · 内容仅供参考学习</text>
+    </view>
+  </view>
+</view>

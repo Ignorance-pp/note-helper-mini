@@ -1,0 +1,42 @@
+<view class="register-page">
+  <view class="register-header">
+    <text class="page-title">注册账号</text>
+    <text class="page-subtitle">创建你的笔记助手账号</text>
+  </view>
+
+  <view class="register-form">
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input 
+        class="form-input" 
+        placeholder="至少 3 个字符" 
+        placeholder-class="form-placeholder"
+        bindinput="handleUsername" 
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input 
+        class="form-input" 
+        placeholder="至少 6 个字符" 
+        placeholder-class="form-placeholder"
+        password 
+        bindinput="handlePassword" 
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input 
+        class="form-input" 
+        placeholder="请再次输入密码" 
+        placeholder-class="form-placeholder"
+        password 
+        bindinput="handleConfirmPassword" 
+      />
+    </view>
+
+    <button class="btn-primary register-btn" bindtap="doRegister">注册</button>
+  </view>
+</view>

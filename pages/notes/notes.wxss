@@ -1,0 +1,260 @@
+page {
+  background: #F6F9FC;
+}
+
+.container {
+  padding: 40rpx 32rpx 80rpx;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 32rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.5rpx;
+}
+
+.page-subtitle {
+  font-size: 24rpx;
+  color: #9aa5b5;
+  font-weight: 500;
+}
+
+/* 课程分类 */
+.course-tabs {
+  white-space: nowrap;
+  margin-bottom: 28rpx;
+  width: 100%;
+}
+
+.course-tab {
+  display: inline-block;
+  padding: 14rpx 36rpx;
+  margin-right: 16rpx;
+  background: #ffffff;
+  border-radius: 9999rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  transition: all 0.2s;
+  box-shadow: 0 2rpx 8rpx rgba(17, 102, 219, 0.04);
+}
+
+.course-tab.active {
+  background: #1166db;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(17, 102, 219, 0.25);
+}
+
+.course-tab:last-child {
+  margin-right: 0;
+}
+
+/* 搜索框 */
+.search-box {
+  position: relative;
+  background: #ffffff;
+  border-radius: 9999rpx;
+  padding: 0 32rpx;
+  height: 88rpx;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(17, 102, 219, 0.04);
+}
+
+.search-icon {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid #9aa5b5;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -10rpx;
+  bottom: -6rpx;
+  width: 12rpx;
+  height: 3rpx;
+  background: #9aa5b5;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+
+.input-placeholder {
+  color: #b8c2cc;
+}
+
+/* 笔记列表 */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.note-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(17, 102, 219, 0.04);
+  transition: transform 0.15s;
+}
+
+.note-card:active {
+  transform: scale(0.985);
+}
+
+.note-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+  padding-right: 60rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.meta-text {
+  font-size: 24rpx;
+  color: #9aa5b5;
+}
+
+.course-tag {
+  font-size: 22rpx;
+  color: #1166db;
+  background: #eaf3ff;
+  padding: 4rpx 16rpx;
+  border-radius: 9999rpx;
+  font-weight: 500;
+}
+
+.ai-tag {
+  background: #eaf3ff;
+  color: #1166db;
+  font-size: 22rpx;
+  font-weight: 500;
+  padding: 6rpx 16rpx;
+  border-radius: 9999rpx;
+}
+
+.delete-btn {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #F6F9FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.delete-btn:active {
+  background: #fce4ec;
+}
+
+.delete-icon {
+  font-size: 32rpx;
+  color: #9aa5b5;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.delete-btn:active .delete-icon {
+  color: #ef4444;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 60rpx 100rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #eaf3ff;
+  margin-bottom: 32rpx;
+  position: relative;
+}
+
+.empty-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 100rpx;
+  border: 4rpx solid #1166db;
+  border-radius: 8rpx;
+}
+
+.empty-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #1166db;
+  box-shadow: 0 12rpx 0 #1166db, 0 -12rpx 0 #1166db;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #9aa5b5;
+  text-align: center;
+}
