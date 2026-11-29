@@ -438,3 +438,127 @@ page {
 .modal-btn:last-child {
   margin-bottom: 0;
 }
+
+/* ✅ 底部操作面板 */
+.action-sheet-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 9999;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.action-sheet-content {
+  background: #fff; border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx 60rpx;
+}
+.sheet-title { font-size: 28rpx; color: #666; text-align: center; margin-bottom: 30rpx; }
+.sheet-btns { display: flex; justify-content: space-around; gap: 16rpx; margin-bottom: 30rpx; }
+.sheet-btn {
+  flex: 1; text-align: center; padding: 24rpx 0; border-radius: 16rpx;
+  background: #f0f5fb; color: #1a1a1a; font-size: 26rpx; font-weight: 500;
+}
+.sheet-btn.red { background: #fee2e2; color: #b91c1c; }
+.sheet-btn.blue { background: #e0f2fe; color: #0369a1; }
+.sheet-btn.green { background: #dcfce7; color: #15803d; }
+.sheet-cancel {
+  text-align: center; padding: 24rpx 0; background: #f6f9fc;
+  border-radius: 16rpx; color: #666; font-size: 28rpx;
+}
+/* ✅ 底部操作面板 */
+.action-sheet-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 9999;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.action-sheet-content {
+  background: #fff; border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx 60rpx;
+}
+.sheet-title { font-size: 28rpx; color: #666; text-align: center; margin-bottom: 30rpx; }
+.sheet-btns { display: flex; justify-content: space-around; gap: 16rpx; margin-bottom: 30rpx; }
+.sheet-btn {
+  flex: 1; text-align: center; padding: 24rpx 0; border-radius: 16rpx;
+  background: #f0f5fb; color: #1a1a1a; font-size: 26rpx; font-weight: 500;
+}
+.sheet-btn.red { background: #fee2e2; color: #b91c1c; }
+.sheet-btn.blue { background: #e0f2fe; color: #0369a1; }
+.sheet-btn.green { background: #dcfce7; color: #15803d; }
+.sheet-cancel {
+  text-align: center; padding: 24rpx 0; background: #f6f9fc;
+  border-radius: 16rpx; color: #666; font-size: 28rpx;
+}
+.line-hover {
+  background-color: #f0f5fb;
+}
+
+/* ✅ 虚线批注标签样式 */
+.line-with-annotation {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.6;
+}
+.annotation-tag {
+  color: #1166db;
+  border-bottom: 2px dashed #1166db;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+  padding-bottom: 2rpx;
+}
+/* ✅ 每一行的点击态 */
+.note-line {
+  padding: 16rpx 8rpx;
+  border-radius: 8rpx;
+  transition: background-color 0.2s;
+}
+.note-line:active {
+  background-color: #f0f5fb;
+}
+
+/* ✅ 批注相关的样式 */
+.line-with-annotation {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.annotation-tag {
+  color: #1166db;
+  border-bottom: 2px dashed #1166db;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+  padding-bottom: 2rpx;
+  cursor: pointer;
+}
+
+/* 底部面板样式（如果你之前没有，请保留） */
+.action-sheet-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 9999;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.action-sheet-content {
+  background: #fff; border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx 60rpx;
+}
+.sheet-title { font-size: 28rpx; color: #666; text-align: center; margin-bottom: 30rpx; }
+.sheet-btns { display: flex; justify-content: space-around; gap: 16rpx; flex-wrap: wrap; }
+.sheet-btn {
+  flex-basis: 45%; text-align: center; padding: 24rpx 0; border-radius: 16rpx;
+  background: #f0f5fb; color: #1a1a1a; font-size: 26rpx; font-weight: 500; margin-top: 16rpx;
+}
+.sheet-btn.red { background: #fee2e2; color: #b91c1c; }
+.sheet-btn.blue { background: #e0f2fe; color: #0369a1; }
+.sheet-btn.green { background: #dcfce7; color: #15803d; }
+.sheet-cancel {
+  text-align: center; padding: 24rpx 0; background: #f6f9fc;
+  border-radius: 16rpx; color: #666; font-size: 28rpx; margin-top: 30rpx;
+}
+/* ✅ 核心修改：让虚线只包裹文字，并且根据文字长度自适应 */
+.has-annotation rich-text {
+  border-bottom: 2px dashed #1166db;
+  padding-bottom: 2rpx;
+  /* 使用 inline-block 才能让边框贴合文字长度 */
+  display: inline-block; 
+}
+
+/* 点击/长按时的反馈底色 */
+.line-hover {
+  background-color: #f0f5fb !important;
+}

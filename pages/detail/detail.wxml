@@ -40,11 +40,24 @@
     <view class="content-card">
       <view class="card-header">
         <view class="header-line"></view>
-        <text class="header-title">笔记内容</text>
+        <text class="header-title">点击行可标记/批注</text>
+        <text style="margin-left:auto; font-size:24rpx; color:#1166db;" bindtap="openReview">分类复习 ></text>
       </view>
+      
       <view class="card-body">
-        <!-- ✅ 替换为 rich-text -->
-        <rich-text class="content-text" nodes="{{parsedContent}}"></rich-text>
+        <!-- ✅ 核心修改：同时绑定点击和长按事件 -->
+        <view 
+          wx:for="{{currentLines}}" 
+          wx:key="index"
+          bindtap="onLineTap"
+          bindlongpress="onLineLongPress"
+          data-index="{{index}}"
+          hover-class="line-hover"
+          class="note-line {{item.annotation ? 'has-annotation' : ''}}"
+          style="padding: 16rpx 8rpx; border-radius: 8rpx; margin-bottom: 8rpx;"
+        >
+          <rich-text nodes="{{item.parsedHtml}}"></rich-text>
+        </view>
       </view>
     </view>
 
@@ -125,5 +138,46 @@
       {{shareCode ? '更新设置' : '确认分享'}}
     </button>
     <button class="btn-secondary modal-btn" bindtap="closeShareModal">取消</button>
+  </view>
+</view>
+  <!-- ✅ 底部操作面板 (点击行后弹出) -->
+  <view class="action-sheet-mask" wx:if="{{showActionSheet}}" bindtap="closeActionSheet">
+  <view class="action-sheet-content" catchtap="stopPropagation">
+    <view class="sheet-title">修改此条内容</view>
+    <view class="sheet-btns">
+      <view class="sheet-btn red" bindtap="applyColor" data-color="[红]">🔴 标红</view>
+      <view class="sheet-btn blue" bindtap="applyColor" data-color="[蓝]">🔵 标蓝</view>
+      <view class="sheet-btn green" bindtap="applyColor" data-color="[绿]">🟢 标绿</view>
+      <view class="sheet-btn" bindtap="addAnnotation" style="flex-basis: 45%; margin-top: 16rpx;">✏️ 添加批注</view>
+      <view class="sheet-btn" bindtap="removeColor" style="flex-basis: 45%; margin-top: 16rpx; background: #f3f4f6; color: #4b5563;">⚫ 恢复默认</view>
+    </view>
+    <view class="sheet-cancel" bindtap="closeActionSheet">取消</view>
+  </view>
+</view>
+
+<!-- ✅ 分类复习弹窗 -->
+<view class="modal-mask" wx:if="{{showReviewModal}}" bindtap="closeReview">
+  <view class="modal-content" catchtap="stopPropagation" style="max-height: 80vh; overflow-y: auto;">
+    <view class="modal-header">
+      <text class="modal-title">四色笔记·分类复习</text>
+      <text class="modal-subtitle">按标记提取重点，高效冲刺</text>
+    </view>
+
+    <view class="review-section" wx:if="{{redList.length > 0}}" style="margin-bottom: 24rpx;">
+      <view style="color:#b91c1c; font-weight:bold; margin-bottom:12rpx;">🔴 核心考点 / 必背公式</view>
+      <view wx:for="{{redList}}" wx:key="index" style="background:#fee2e2; color:#b91c1c; padding:12rpx 20rpx; border-radius:12rpx; margin-bottom:8rpx; font-size:26rpx;">{{item}}</view>
+    </view>
+
+    <view class="review-section" wx:if="{{blueList.length > 0}}" style="margin-bottom: 24rpx;">
+      <view style="color:#0369a1; font-weight:bold; margin-bottom:12rpx;">🔵 陌生词汇 / 需加强认知</view>
+      <view wx:for="{{blueList}}" wx:key="index" style="background:#e0f2fe; color:#0369a1; padding:12rpx 20rpx; border-radius:12rpx; margin-bottom:8rpx; font-size:26rpx;">{{item}}</view>
+    </view>
+
+    <view class="review-section" wx:if="{{greenList.length > 0}}" style="margin-bottom: 24rpx;">
+      <view style="color:#15803d; font-weight:bold; margin-bottom:12rpx;">🟢 易错点 / 解题思路</view>
+      <view wx:for="{{greenList}}" wx:key="index" style="background:#dcfce7; color:#15803d; padding:12rpx 20rpx; border-radius:12rpx; margin-bottom:8rpx; font-size:26rpx;">{{item}}</view>
+    </view>
+
+    <button class="btn-secondary modal-btn" bindtap="closeReview" style="margin-top: 20rpx;">关闭复习</button>
   </view>
 </view>
