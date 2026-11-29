@@ -121,7 +121,7 @@ request.upload = (url, filePath, formData, options) => {
     wx.uploadFile({
       url: app.globalData.baseUrl + url,
       filePath: filePath,
-      name: 'image',
+      name: 'file',
       formData: formData || {},
       header: {
         'Authorization': token ? 'Bearer ' + token : ''
