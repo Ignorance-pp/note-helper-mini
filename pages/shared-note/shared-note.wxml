@@ -38,13 +38,64 @@
     </view>
 
     <view class="content-card">
-      <text class="content-text" user-select="true">{{note.content || '暂无内容'}}</text>
+      <view wx:for="{{note.parsedLines}}" wx:key="index" style="margin-bottom: 8rpx;">
+        <rich-text nodes="{{item}}"></rich-text>
+      </view>
     </view>
 
     <button class="btn-secondary" bindtap="goToHome">去我的笔记</button>
 
     <view class="footer-note">
       <text>来自课堂笔记助手 · 内容仅供参考学习</text>
+    </view>
+  </view>
+</view>
+<!-- ✅ 高级动态 AI 悬浮球 -->
+<view class="ai-float-container" bindtap="toggleAiChat">
+  <!-- 底部的脉冲波纹 -->
+  <view class="pulse-ring"></view>
+  <!-- 悬浮主体 -->
+  <view class="ai-float-btn">
+    <!-- 纯 CSS 画的机器人笑脸 -->
+    <view class="robot-face">
+      <view class="robot-eye"></view>
+      <view class="robot-eye"></view>
+    </view>
+  </view>
+</view>
+
+<!-- ✅ 半屏 AI 聊天面板 -->
+<view class="ai-chat-overlay" wx:if="{{showAiChat}}" bindtap="closeAiChat">
+  <view class="ai-chat-panel" catchtap="stopPropagation">
+    <!-- 头部 -->
+    <view class="ai-chat-header">
+      <text class="ai-chat-title">针对此笔记的 AI 助教</text>
+      <text class="ai-chat-close" bindtap="closeAiChat">×</text>
+    </view>
+
+    <!-- 聊天记录区 -->
+    <scroll-view class="ai-chat-content" scroll-y="true" scroll-into-view="{{scrollToView}}">
+      <view wx:if="{{aiMessages.length === 0}}" class="ai-welcome">
+        <text>你好！我是 AI 助教。你可以问我关于这篇笔记的任何问题，比如：“这篇笔记的核心考点是什么？”</text>
+      </view>
+      
+      <view wx:for="{{aiMessages}}" wx:key="index" id="msg-{{index}}" class="ai-msg-row {{item.type}}">
+        <view wx:if="{{item.type === 'user'}}" class="ai-bubble user-bubble">{{item.content}}</view>
+        <view wx:else class="ai-bubble ai-bubble-ai"><rich-text nodes="{{item.parsedContent || item.content}}"></rich-text></view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部输入框 -->
+    <view class="ai-chat-input-area">
+      <input 
+        class="ai-chat-input" 
+        placeholder="针对这篇笔记提问..." 
+        bindinput="handleAiInput" 
+        value="{{aiQuestion}}"
+        confirm-type="send"
+        bindconfirm="askAi"
+      />
+      <view class="ai-send-btn" bindtap="askAi">发送</view>
     </view>
   </view>
 </view>

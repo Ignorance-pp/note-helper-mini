@@ -202,3 +202,177 @@ page {
   padding-top: 32rpx;
   border-top: 1rpx solid #eef2f7;
 }
+
+/* ===== 高级动态悬浮球 ===== */
+.ai-float-container {
+  position: fixed;
+  right: 40rpx;
+  bottom: 160rpx;
+  width: 120rpx;
+  height: 120rpx;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 整体上下浮动的呼吸感 */
+  animation: floatUp 3s ease-in-out infinite alternate;
+}
+
+/* 底部脉冲波纹 */
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: rgba(17, 102, 219, 0.3);
+  animation: pulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* 主体按钮 */
+.ai-float-btn {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #2b5cff, #00e5ff); /* 蓝青渐变色 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(43, 92, 255, 0.4), inset 0 -4rpx 10rpx rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+/* 纯 CSS 机器人脸 */
+.robot-face {
+  display: flex;
+  gap: 16rpx;
+}
+.robot-eye {
+  width: 12rpx;
+  height: 24rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+  /* 眼睛眨眼动画 */
+  animation: blink 4s infinite;
+}
+
+/* 动画帧 */
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-16rpx); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 96%, 98% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+.ai-icon {
+  font-size: 48rpx;
+}
+
+/* ===== 半屏聊天面板 ===== */
+.ai-chat-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.ai-chat-panel {
+  background: #F6F9FC;
+  border-radius: 32rpx 32rpx 0 0;
+  height: 70vh; /* 占屏幕 70% */
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ai-chat-header {
+  padding: 32rpx;
+  background: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #eef2f7;
+}
+.ai-chat-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.ai-chat-close {
+  font-size: 48rpx;
+  color: #9aa5b5;
+  line-height: 1;
+}
+.ai-chat-content {
+  flex: 1;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+.ai-welcome {
+  background: #eaf3ff;
+  color: #1166db;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+.ai-msg-row {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+.ai-msg-row.user { justify-content: flex-end; }
+.ai-msg-row.ai { justify-content: flex-start; }
+.ai-bubble {
+  max-width: 80%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+.user-bubble {
+  background: #1166db;
+  color: #ffffff;
+  border-top-right-radius: 4rpx;
+}
+.ai-bubble-ai {
+  background: #ffffff;
+  color: #1a1a1a;
+  border-top-left-radius: 4rpx;
+}
+.ai-chat-input-area {
+  display: flex;
+  padding: 20rpx 32rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #eef2f7;
+  gap: 16rpx;
+}
+.ai-chat-input {
+  flex: 1;
+  height: 80rpx;
+  background: #F6F9FC;
+  border-radius: 9999rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+}
+.ai-send-btn {
+  height: 80rpx;
+  padding: 0 40rpx;
+  background: #1166db;
+  color: #ffffff;
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
