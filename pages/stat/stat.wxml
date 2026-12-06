@@ -9,36 +9,113 @@
       <text class="stat-num">{{thisMonthNotes}}</text>
       <text class="stat-label">本月新增</text>
     </view>
-    <view class="stat-card">
+    <view class="stat-card highlight-card">
       <text class="stat-num">{{continuousDays}}</text>
       <text class="stat-label">连续学习</text>
+      <text class="fire-icon" wx:if="{{continuousDays > 2}}">🔥</text>
     </view>
   </view>
 
-  <!-- 近7天趋势 -->
-  <view class="section-card">
-    <view class="section-header">
-      <text class="section-title">近 7 天学习趋势</text>
-    </view>
-    <view class="trend-chart">
-      <view class="trend-bar" wx:for="{{trendData}}" wx:key="date">
-        <view class="bar-value">{{item.count}}</view>
-        <view class="bar" style="height: {{item.count * 10 + 20 + 'rpx'}}"></view>
-        <text class="bar-label">{{item.date}}</text>
+    <!-- 学习趋势 -->
+    <view class="section-card">
+    <!-- ✅ 重新设计的头部：上下分层，解决挤压 -->
+    <view class="trend-header">
+      
+      <!-- 第一行：时间导航 (绝对居中) -->
+      <view class="time-nav-row">
+        <!-- 左箭头 (近7天模式下隐藏) -->
+        <view class="nav-arrow" bindtap="prevTrendMonth" wx:if="{{trendMode === 'month' && (trendYear > minYear || (trendYear === minYear && trendMonth > minMonth))}}">
+          <text class="arrow-icon">‹</text>
+        </view>
+        <view class="nav-arrow-placeholder" wx:elif="{{trendMode === 'month'}}"></view>
+
+        <!-- 时间文字 / 选择器 -->
+        <view class="time-display">
+          <view wx:if="{{trendMode === 'week'}}" class="time-text-large">近 7 天趋势</view>
+          <picker wx:else mode="multiSelector" range="{{[multiYearList, multiMonthList]}}" value="{{multiIndex}}" bindcolumnchange="onMultiPickerColumnChange" bindchange="onMultiPickerChange">
+            <view class="time-picker-btn">
+              <text class="year-text">{{trendYear}}</text><text class="unit">年</text>
+              <text class="month-text">{{trendMonth}}</text><text class="unit">月</text>
+              <text class="caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 右箭头 (当前月隐藏) -->
+        <view class="nav-arrow" bindtap="nextTrendMonth" wx:if="{{trendMode === 'month' && (trendYear < nowYear || (trendYear === nowYear && trendMonth < nowMonth))}}">
+          <text class="arrow-icon">›</text>
+        </view>
+        <view class="nav-arrow-placeholder" wx:elif="{{trendMode === 'month'}}"></view>
+      </view>
+
+      <!-- 第二行：精致的视图切换器 (居中靠右/或直接居中) -->
+      <view class="view-switch-row">
+        <view class="segmented-control">
+          <view class="segment-item {{trendMode === 'week' ? 'active' : ''}}" bindtap="switchTrendMode" data-mode="week">近7天</view>
+          <view class="segment-item {{trendMode === 'month' ? 'active' : ''}}" bindtap="switchTrendMode" data-mode="month">按月看</view>
+          <!-- 滑动背景 -->
+          <view class="segment-slider {{trendMode === 'month' ? 'slide-right' : ''}}"></view>
+        </view>
       </view>
     </view>
+
+    <!-- 滑动容器（保持原样） -->
+    <scroll-view class="trend-scroll" scroll-x="true" enable-flex="true" scroll-left="{{scrollLeft}}">
+      <view class="trend-chart {{trendMode === 'month' ? 'long-chart' : ''}}">
+        <view class="trend-bar" wx:for="{{trendData}}" wx:key="date">
+          <view class="bar-value">{{item.count}}</view>
+          <view class="bar" style="height: {{item.count === 0 ? 4 : (item.count / maxTrendCount * 200 + 20)}}rpx"></view>
+          <text class="bar-label">{{item.date}}</text>
+        </view>
+      </view>
+    </scroll-view>
   </view>
 
-  <!-- 学习日历 -->
-  <view class="section-card">
-    <view class="section-header">
-      <text class="section-title">本月学习日历</text>
+    <!-- 学习日历 -->
+    <view class="section-card">
+    <!-- ✅ 重新设计的日历头部：与上方趋势图风格完全一致 -->
+    <view class="trend-header">
+      
+      <!-- 第一行：时间导航 (绝对居中) -->
+      <view class="time-nav-row">
+        <!-- 左箭头 (如果到达最早注册月则隐藏) -->
+        <view class="nav-arrow" bindtap="prevCalMonth" wx:if="{{calYear > minYear || (calYear === minYear && calMonth > minMonth)}}">
+          <text class="arrow-icon">‹</text>
+        </view>
+        <view class="nav-arrow-placeholder" wx:else></view>
+
+        <!-- 中间的时间选择器 -->
+        <view class="time-display">
+          <picker mode="multiSelector" range="{{[calYearList, calMonthList]}}" value="{{calIndex}}" bindcolumnchange="onCalPickerColumnChange" bindchange="onCalPickerChange">
+            <view class="time-picker-btn">
+              <text class="year-text">{{calYear}}</text><text class="unit">年</text>
+              <text class="month-text">{{calMonth}}</text><text class="unit">月</text>
+              <text class="caret">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 右箭头 (如果到达当前月则隐藏) -->
+        <view class="nav-arrow" bindtap="nextCalMonth" wx:if="{{calYear < nowYear || (calYear === nowYear && calMonth < nowMonth)}}">
+          <text class="arrow-icon">›</text>
+        </view>
+        <view class="nav-arrow-placeholder" wx:else></view>
+      </view>
+
+      <!-- 第二行：回到本月按钮 -->
+      <view class="view-switch-row" wx:if="{{calYear !== nowYear || calMonth !== nowMonth}}">
+        <view class="back-today-btn" bindtap="backToToday">
+          <text class="back-icon">↺</text> 回到本月
+        </view>
+      </view>
     </view>
-    <view class="calendar-grid">
+
+    <!-- 日历格子区域（保持不变） -->
+    <view class="calendar-grid" style="margin-top: 30rpx;">
       <view class="day-label" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
-      <view class="day-cell {{item.hasNote ? 'has-note' : ''}}" 
-            wx:for="{{calendarDays}}" wx:key="index">
+      <view class="day-cell {{item.hasNote ? 'has-note' : ''}} {{item.isToday ? 'is-today' : ''}}" wx:for="{{calendarDays}}" wx:key="index">
         {{item.day}}
+        <view class="dot" wx:if="{{item.hasNote}}"></view>
       </view>
     </view>
   </view>
