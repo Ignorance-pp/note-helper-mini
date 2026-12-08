@@ -30,6 +30,7 @@
     </view>
 
     <button class="btn-primary login-btn" bindtap="doLogin">登录</button>
+    <button class="btn-primary login-btn" style="background: #07c160; margin-top: 20rpx;" bindtap="doWxLogin">微信一键登录</button>
     <view class="register-link" bindtap="goToRegister">
       <text>还没有账号？</text>
       <text class="link-text">立即注册</text>

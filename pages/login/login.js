@@ -62,6 +62,69 @@ Page({
       }
     });
   },
+    // 微信一键登录
+    doWxLogin() {
+      const that = this;
+      wx.showLoading({ title: '获取授权中...' });
+      
+      // 1. 先调用 wx.getUserProfile 弹窗获取微信头像和昵称
+      wx.getUserProfile({
+        desc: '用于完善用户资料',
+        success: (profileRes) => {
+          const userInfo = profileRes.userInfo; // 这里有真实头像和昵称
+          
+          // 2. 然后调用 wx.login 获取 Code 传给后端
+          wx.login({
+            success(res) {
+              if (res.code) {
+                const app = getApp();
+                wx.request({
+                  url: app.globalData.baseUrl + '/user/wxlogin',
+                  method: 'POST',
+                  data: { 
+                    code: res.code,
+                    mockName: userInfo.nickName // 传给后端防翻车兜底
+                  },
+                  success(resp) {
+                    wx.hideLoading();
+                    if (resp.statusCode === 200 && resp.data.code === 200) {
+                      const data = resp.data.data;
+                      
+                      // ✅ 3. 核心：把真实的微信昵称和头像存入本地 Storage！
+                      wx.setStorageSync('token', data.token);
+                      wx.setStorageSync('userId', data.userId);
+                      wx.setStorageSync('username', userInfo.nickName); 
+                      wx.setStorageSync('avatar', userInfo.avatarUrl); 
+  
+                      wx.showToast({ title: '登录成功', icon: 'success' });
+                      setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1000);
+                    } else {
+                      wx.showToast({ title: resp.data.msg || '登录失败', icon: 'none' });
+                    }
+                  },
+                  fail: () => { wx.hideLoading(); wx.showToast({ title: '网络异常', icon: 'none' }); }
+                });
+              }
+            }
+          });
+        },
+        fail: () => {
+          wx.hideLoading();
+          wx.showToast({ title: '您取消了授权', icon: 'none' });
+        }
+      });
+    },
+  
+    // 辅助方法：更新资料到后端
+    updateProfile(token, avatar, nickname) {
+      const app = getApp();
+      wx.request({
+        url: app.globalData.baseUrl + '/user/updateInfo',
+        method: 'POST',
+        header: { 'Authorization': 'Bearer ' + token },
+        data: { avatar: avatar, nickname: nickname }
+      });
+    },
 
   // 跳转到注册页面
   goToRegister() {
