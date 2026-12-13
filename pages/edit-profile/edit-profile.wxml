@@ -1,0 +1,108 @@
+<view class="edit-page">
+  <view class="list-group">
+    <!-- 头像 -->
+    <view class="list-item">
+      <text class="item-label">头像</text>
+      
+      <button wx:if="{{isWxLogin}}" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" class="avatar-btn-wrapper">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
+        <view wx:else class="avatar-circle-edit">{{avatarText}}</view>
+      </button>
+      
+      <view wx:else bindtap="chooseLocalAvatar" class="avatar-btn-wrapper">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
+        <view wx:else class="avatar-circle-edit">{{avatarText}}</view>
+      </view>
+      
+      <text class="arrow">›</text>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="list-item" bindtap="openNicknameModal">
+      <text class="item-label">昵称</text>
+      <view class="item-right">
+        <text class="item-value text-ellipsis">{{displayName}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 用户 ID -->
+    <view class="list-item">
+      <text class="item-label">用户 ID</text>
+      <view class="item-right">
+        <text class="item-value" style="color:#9aa5b5;">{{userId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-group" style="margin-top: 30rpx;">
+    <!-- 修改密码 -->
+    <view class="list-item" bindtap="openPwdModal">
+      <text class="item-label">修改密码</text>
+      <view class="item-right">
+        <text class="item-value" wx:if="{{isWxLogin}}" style="color:#9aa5b5;font-size:24rpx;">微信登录无需密码</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- ✅ 优化后的修改昵称弹窗 -->
+<view class="modal-mask" wx:if="{{showNicknameModal}}" bindtap="closeNicknameModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">修改昵称</text>
+      <text class="modal-subtitle">好的昵称更容易让人记住哦</text>
+    </view>
+    
+    <!-- ✅ 核心修改：type="nickname" 会唤起微信键盘的快捷选项 -->
+    <view class="input-box">
+      <input 
+        class="modal-input" 
+        type="nickname" 
+        placeholder="请输入或使用微信昵称" 
+        value="{{tempNickname}}" 
+        bindinput="onNicknameInput" 
+        bindblur="onNicknameBlur"
+        maxlength="15" 
+      />
+    </view>
+    
+    <!-- 保留随机生成，作为演示保底 -->
+    <view wx:if="{{isWxLogin}}" class="wx-helper-box" bindtap="useRandomNickname">
+      <view class="wx-btn">
+        <text class="wx-icon">✨</text>
+        <text>一键生成随机昵称</text>
+      </view>
+    </view>
+
+    <view class="modal-actions">
+      <button class="btn-cancel" bindtap="closeNicknameModal">取消</button>
+      <button class="btn-confirm" bindtap="saveNickname">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 修改密码弹窗 -->
+<view class="modal-mask" wx:if="{{showPwdModal}}" bindtap="closePwdModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">修改密码</text>
+      <text class="modal-subtitle">定期更换密码，保障账号安全</text>
+    </view>
+    
+    <view class="input-group">
+      <view class="input-box">
+        <input class="modal-input" password placeholder="请输入原密码" value="{{oldPwd}}" bindinput="onOldPwdInput" />
+      </view>
+      <view class="input-box" style="margin-top: 20rpx;">
+        <input class="modal-input" password placeholder="设置新密码（至少8位含字母数字）" value="{{newPwd}}" bindinput="onNewPwdInput" />
+      </view>
+    </view>
+
+    <view class="modal-actions">
+      <button class="btn-cancel" bindtap="closePwdModal">取消</button>
+      <button class="btn-confirm" bindtap="savePwd">确认修改</button>
+    </view>
+  </view>
+</view>

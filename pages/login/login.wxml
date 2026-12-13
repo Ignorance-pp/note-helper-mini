@@ -12,9 +12,10 @@
       <text class="form-label">用户名</text>
       <input 
         class="form-input" 
-        placeholder="请输入用户名" 
+        placeholder="请输入4-20位字母或数字" 
         placeholder-class="form-placeholder"
         bindinput="handleUsername" 
+        maxlength="20"
       />
     </view>
     
@@ -22,18 +23,45 @@
       <text class="form-label">密码</text>
       <input 
         class="form-input" 
-        placeholder="请输入密码" 
+        placeholder="至少8位，需包含字母和数字" 
         placeholder-class="form-placeholder"
         password 
         bindinput="handlePassword" 
+        maxlength="20"
       />
     </view>
 
-    <button class="btn-primary login-btn" bindtap="doLogin">登录</button>
-    <button class="btn-primary login-btn" style="background: #07c160; margin-top: 20rpx;" bindtap="doWxLogin">微信一键登录</button>
+    <!-- ✅ 缺陷修复 1：增加 loading 和 disabled 属性，防止连点发多次请求 -->
+    <button 
+      class="btn-primary login-btn" 
+      bindtap="doLogin" 
+      loading="{{isLoading}}" 
+      disabled="{{isLoading}}"
+    >
+      登 录
+    </button>
+    
+    <button 
+      class="btn-primary login-btn" 
+      style="background: #07c160; margin-top: 20rpx;" 
+      bindtap="doWxLogin" 
+      loading="{{isLoading}}" 
+      disabled="{{isLoading}}"
+    >
+      微信一键登录
+    </button>
+    
     <view class="register-link" bindtap="goToRegister">
       <text>还没有账号？</text>
       <text class="link-text">立即注册</text>
+    </view>
+
+    <!-- ✅ 缺陷修复 2：增加隐私协议勾选（商业级小程序必须要有，否则审核会被拒） -->
+    <view class="agreement-box" bindtap="toggleAgreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <text wx:if="{{agreed}}">✓</text>
+      </view>
+      <text class="agreement-text">我已阅读并同意<text class="link-text">《用户协议》</text>与<text class="link-text">《隐私政策》</text></text>
     </view>
   </view>
 </view>

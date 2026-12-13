@@ -9,7 +9,8 @@
     "pages/profile/profile",
     "pages/detail/detail",
     "pages/share/share",
-    "pages/shared-note/shared-note"
+    "pages/shared-note/shared-note",
+    "pages/edit-profile/edit-profile"
   ],
   "tabBar": {
     "color": "#9aa5b5",

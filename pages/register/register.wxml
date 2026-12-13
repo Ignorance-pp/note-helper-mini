@@ -7,36 +7,38 @@
   <view class="register-form">
     <view class="form-item">
       <text class="form-label">用户名</text>
-      <input 
-        class="form-input" 
-        placeholder="至少 3 个字符" 
-        placeholder-class="form-placeholder"
-        bindinput="handleUsername" 
-      />
+      <input class="form-input" placeholder="4-20位字母、数字或下划线" bindinput="handleUsername" maxlength="20" />
     </view>
     
     <view class="form-item">
       <text class="form-label">密码</text>
-      <input 
-        class="form-input" 
-        placeholder="至少 6 个字符" 
-        placeholder-class="form-placeholder"
-        password 
-        bindinput="handlePassword" 
-      />
+      <input class="form-input" password placeholder="至少8位，包含字母和数字" bindinput="handlePassword" maxlength="20" />
     </view>
 
     <view class="form-item">
       <text class="form-label">确认密码</text>
-      <input 
-        class="form-input" 
-        placeholder="请再次输入密码" 
-        placeholder-class="form-placeholder"
-        password 
-        bindinput="handleConfirmPassword" 
-      />
+      <input class="form-input" password placeholder="请再次输入密码" bindinput="handleConfirmPassword" maxlength="20" />
     </view>
 
-    <button class="btn-primary register-btn" bindtap="doRegister">注册</button>
+    <!-- ✅ 图形验证码 -->
+    <view class="form-item">
+      <text class="form-label">验证码</text>
+      <view class="captcha-row">
+        <input class="form-input captcha-input" placeholder="输入右侧验证码" bindinput="handleCaptcha" maxlength="4" />
+        <image class="captcha-img" src="{{captchaImage}}" mode="aspectFit" bindtap="refreshCaptcha"></image>
+      </view>
+    </view>
+
+    <button class="btn-primary register-btn" bindtap="doRegister" loading="{{isLoading}}" disabled="{{isLoading}}">
+      注 册
+    </button>
+
+    <!-- 协议勾选 -->
+    <view class="agreement-box" bindtap="toggleAgreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <text wx:if="{{agreed}}">✓</text>
+      </view>
+      <text class="agreement-text">我已阅读并同意<text class="link-text">《用户协议》</text>与<text class="link-text">《隐私政策》</text></text>
+    </view>
   </view>
 </view>

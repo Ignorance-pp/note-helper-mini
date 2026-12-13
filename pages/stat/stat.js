@@ -15,12 +15,12 @@ Page({
     scrollLeft: 0,
     maxTrendCount: 1,
     
-    // ✅ 核心新增：加在这里！多列选择器的数据
+    // 趋势图的多列选择器数据
     multiYearList: [],
     multiMonthList: [],
-    multiIndex: [0, 0], // 默认选中的索引
+    multiIndex: [0, 0],
 
-    // ✅ 新增：日历专用的选择器数据
+    // 日历的多列选择器数据
     calYearList: [],
     calMonthList: [],
     calIndex: [0, 0],
@@ -94,14 +94,13 @@ Page({
         minYear: minY,
         minMonth: minM
       }, () => {
-        // ✅ 拿到时间边界后，初始化选择器列表
-        this.initPickerData();      // 初始化趋势选择器
-        this.initCalendarPicker();  // ✅ 初始化日历选择器
+        this.initPickerData();      
+        this.initCalendarPicker();  
       });
     } catch (e) { console.error(e); }
   },
 
-  // ========== 多列选择器逻辑 ==========
+  // ========== 趋势图选择器 ==========
   initPickerData() {
     const now = new Date();
     const nowYear = now.getFullYear();
@@ -121,91 +120,6 @@ Page({
     }, () => {
       this.updatePickerIndex();
     });
-  },
-    // ✅ 新增：初始化日历选择器
-    initCalendarPicker() {
-      const now = new Date();
-      const nowYear = now.getFullYear();
-      const nowMonth = now.getMonth() + 1;
-      
-      let minY = this.data.minYear;
-      let minM = this.data.minMonth;
-  
-      const yearList = [];
-      for (let y = minY; y <= nowYear; y++) {
-        yearList.push(y);
-      }
-  
-      this.setData({
-        calYearList: yearList,
-        calMonthList: this.getValidMonths(minY, minY, minM, nowYear, nowMonth) 
-      }, () => {
-        this.updateCalPickerIndex();
-      });
-    },
-  
-    // ✅ 新增：计算日历当前的索引
-    updateCalPickerIndex() {
-      const yIndex = this.data.calYearList.indexOf(this.data.calYear);
-      let mIndex = 0;
-      if (yIndex !== -1) {
-        mIndex = this.data.calMonthList.indexOf(this.data.calMonth);
-        if (mIndex === -1) mIndex = 0;
-      }
-      this.setData({ calIndex: [yIndex !== -1 ? yIndex : 0, mIndex] });
-    },
-  
-    // ✅ 新增：日历滚轮滑动事件（联动年份和月份）
-    onCalPickerColumnChange(e) {
-      if (e.detail.column === 0) {
-        const selectedYear = this.data.calYearList[e.detail.value];
-        const now = new Date();
-        const newMonthList = this.getValidMonths(
-          selectedYear, 
-          this.data.minYear, 
-          this.data.minMonth, 
-          now.getFullYear(), 
-          now.getMonth() + 1
-        );
-        
-        let newMonthIndex = this.data.calMonthList.indexOf(this.data.calMonth);
-        if (newMonthIndex >= newMonthList.length) newMonthIndex = newMonthList.length - 1;
-        if (newMonthIndex < 0) newMonthIndex = 0;
-  
-        this.setData({
-          calMonthList: newMonthList,
-          calIndex: [e.detail.value, newMonthIndex]
-        });
-      } else if (e.detail.column === 1) {
-        this.setData({
-          'calIndex[1]': e.detail.value
-        });
-      }
-    },
-  
-    // ✅ 新增：日历滚轮点击确定
-    onCalPickerChange(e) {
-      const [yIndex, mIndex] = e.detail.value;
-      const year = this.data.calYearList[yIndex];
-      const month = this.data.calMonthList[mIndex];
-  
-      this.setData({ 
-        calIndex: [yIndex, mIndex],
-        calYear: year, 
-        calMonth: month 
-      }, () => {
-        this.loadCalendar();
-      });
-    },
-
-  getValidMonths(selectedYear, minY, minM, nowYear, nowMonth) {
-    let startM = (selectedYear === minY) ? minM : 1;
-    let endM = (selectedYear === nowYear) ? nowMonth : 12;
-    let months = [];
-    for (let m = startM; m <= endM; m++) {
-      months.push(m);
-    }
-    return months;
   },
 
   updatePickerIndex() {
@@ -259,7 +173,91 @@ Page({
     });
   },
 
-  // ========== 趋势图 ==========
+  // ========== 日历选择器 ==========
+  initCalendarPicker() {
+    const now = new Date();
+    const nowYear = now.getFullYear();
+    const nowMonth = now.getMonth() + 1;
+    
+    let minY = this.data.minYear;
+    let minM = this.data.minMonth;
+
+    const yearList = [];
+    for (let y = minY; y <= nowYear; y++) {
+      yearList.push(y);
+    }
+
+    this.setData({
+      calYearList: yearList,
+      calMonthList: this.getValidMonths(minY, minY, minM, nowYear, nowMonth) 
+    }, () => {
+      this.updateCalPickerIndex();
+    });
+  },
+
+  updateCalPickerIndex() {
+    const yIndex = this.data.calYearList.indexOf(this.data.calYear);
+    let mIndex = 0;
+    if (yIndex !== -1) {
+      mIndex = this.data.calMonthList.indexOf(this.data.calMonth);
+      if (mIndex === -1) mIndex = 0;
+    }
+    this.setData({ calIndex: [yIndex !== -1 ? yIndex : 0, mIndex] });
+  },
+
+  onCalPickerColumnChange(e) {
+    if (e.detail.column === 0) {
+      const selectedYear = this.data.calYearList[e.detail.value];
+      const now = new Date();
+      const newMonthList = this.getValidMonths(
+        selectedYear, 
+        this.data.minYear, 
+        this.data.minMonth, 
+        now.getFullYear(), 
+        now.getMonth() + 1
+      );
+      
+      let newMonthIndex = this.data.calMonthList.indexOf(this.data.calMonth);
+      if (newMonthIndex >= newMonthList.length) newMonthIndex = newMonthList.length - 1;
+      if (newMonthIndex < 0) newMonthIndex = 0;
+
+      this.setData({
+        calMonthList: newMonthList,
+        calIndex: [e.detail.value, newMonthIndex]
+      });
+    } else if (e.detail.column === 1) {
+      this.setData({
+        'calIndex[1]': e.detail.value
+      });
+    }
+  },
+
+  onCalPickerChange(e) {
+    const [yIndex, mIndex] = e.detail.value;
+    const year = this.data.calYearList[yIndex];
+    const month = this.data.calMonthList[mIndex];
+
+    this.setData({ 
+      calIndex: [yIndex, mIndex],
+      calYear: year, 
+      calMonth: month 
+    }, () => {
+      this.loadCalendar();
+    });
+  },
+
+  // 计算合法的月份列表
+  getValidMonths(selectedYear, minY, minM, nowYear, nowMonth) {
+    let startM = (selectedYear === minY) ? minM : 1;
+    let endM = (selectedYear === nowYear) ? nowMonth : 12;
+    let months = [];
+    for (let m = startM; m <= endM; m++) {
+      months.push(m);
+    }
+    return months;
+  },
+
+  // ========== 趋势图加载与切换 ==========
   async loadTrend() {
     try {
       let params = {};
@@ -321,7 +319,7 @@ Page({
     });
   },
 
-  // ========== 日历 ==========
+  // ========== 日历加载与切换 ==========
   async loadCalendar() {
     try {
       const { calYear, calMonth } = this.data;
@@ -380,23 +378,13 @@ Page({
     this.setData({ calYear, calMonth }, () => this.loadCalendar());
   },
 
-  onPickCalDate(e) {
-    const val = e.detail.value;
-    if (val < this.data.minDateStr) {
-      wx.showToast({ title: '不能早于注册月份', icon: 'none' });
-      return;
-    }
-    const [year, month] = val.split('-').map(Number);
-    this.setData({ calYear: year, calMonth: month }, () => this.loadCalendar());
-  },
-
   backToToday() {
     const d = new Date();
     this.setData({ 
       calYear: d.getFullYear(), 
       calMonth: d.getMonth() + 1 
     }, () => { 
-      this.updateCalPickerIndex(); // ✅ 重置日历选择器索引
+      this.updateCalPickerIndex(); 
       this.loadCalendar(); 
     });
   },

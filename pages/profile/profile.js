@@ -4,44 +4,88 @@ const request = require('../../utils/request');
 Page({
   data: {
     username: '未登录',
+    displayName: '未登录',
     userId: '',
     noteCount: 0,
-    avatarUrl: '',     // ✅ 用于存放微信头像
-    avatarText: '👤',  // 兜底文字头像
+    avatarUrl: '',     
+    avatarText: '👤',  
     isLoggedIn: false
   },
 
   onShow() {
+    // 先根据本地缓存快速渲染，防止白屏
     this.checkLoginStatus();
+    // 然后立刻请求后端，确保拿到最新修改的名字
+    this.fetchUserInfo();
   },
 
   checkLoginStatus() {
     const token = wx.getStorageSync('token');
     const username = wx.getStorageSync('username');
     const userId = wx.getStorageSync('userId');
-    const avatar = wx.getStorageSync('avatar'); // ✅ 取出微信登录时存的头像
+    const localAvatar = wx.getStorageSync('avatar'); 
 
-    console.log('=== 个人中心检查登录状态 ===');
-    
     if (token && username) {
+      const finalAvatar = (localAvatar && localAvatar.startsWith('http')) 
+          ? localAvatar 
+          : '/images/default-avatar.png';
+
       this.setData({
         username: username,
+        displayName: this.formatName(username),
         userId: userId || '',
-        avatarUrl: avatar || '', // ✅ 设置头像链接
-        avatarText: username.substring(0, 1).toUpperCase(), // 如果没有头像，取昵称首字母
+        avatarUrl: finalAvatar, 
+        avatarText: username.substring(0, 1).toUpperCase(), 
         isLoggedIn: true
       });
       this.getNoteCount();
     } else {
-      this.setData({
-        username: '未登录',
-        userId: '',
-        avatarUrl: '',
-        avatarText: '👤',
-        noteCount: 0,
-        isLoggedIn: false
-      });
+      this.clearLocalState();
     }
+  },
+
+  // ✅ 新增：从后端拉取最新用户信息，确保修改后立刻同步
+  async fetchUserInfo() {
+    const token = wx.getStorageSync('token');
+    if (!token) return;
+    
+    try {
+      const res = await request.get('/user/info');
+      if (res) {
+        const finalAvatar = (res.avatar && res.avatar.startsWith('http')) 
+            ? res.avatar 
+            : '/images/default-avatar.png';
+
+        this.setData({
+          username: res.username,
+          displayName: this.formatName(res.username),
+          userId: res.id,
+          avatarUrl: finalAvatar,
+          avatarText: res.username.substring(0, 1).toUpperCase()
+        });
+        // 同步更新本地缓存，保持一致
+        wx.setStorageSync('username', res.username);
+        wx.setStorageSync('avatar', finalAvatar);
+      }
+    } catch (e) {
+      // 静默失败
+    }
+  },
+
+  // ✅ 修复：只有当真的是默认生成的乱码时，才截断；用户改过的名字就保留
+  formatName(name) {
+    if (!name) return '';
+    if (name.startsWith('wx_') && name.length > 15) {
+      return '微信用户_' + name.slice(-4).toUpperCase();
+    }
+    return name; // 用户改的名字，如"小木"，原样返回
+  },
+
+  clearLocalState() {
+    this.setData({
+      username: '未登录', displayName: '未登录', userId: '', avatarUrl: '', avatarText: '👤',
+      noteCount: 0, isLoggedIn: false
+    });
   },
 
   async getNoteCount() {
@@ -50,100 +94,53 @@ Page({
       const notes = Array.isArray(res) ? res : [];
       this.setData({ noteCount: notes.length });
     } catch (e) {
-      console.error('获取笔记数量失败:', e);
-      if (e && e.code === 401) {
-        this.clearLoginInfo();
-      }
+      if (e && e.code === 401) this.clearLoginInfo();
       this.setData({ noteCount: 0 });
     }
   },
 
   clearLoginInfo() {
-    wx.removeStorageSync('token');
-    wx.removeStorageSync('userId');
-    wx.removeStorageSync('username');
-    wx.removeStorageSync('avatar'); // ✅ 退出时清理头像
-    this.setData({
-      username: '未登录',
-      userId: '',
-      avatarUrl: '',
-      avatarText: '👤',
-      noteCount: 0,
-      isLoggedIn: false
-    });
+    wx.clearStorageSync();
+    this.clearLocalState();
   },
 
-  // 跳转到我的笔记
+  onAvatarError() {
+    this.setData({ avatarUrl: '/images/default-avatar.png' }); 
+  },
+
+  goToEditProfile() {
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
+    wx.navigateTo({ url: '/pages/edit-profile/edit-profile' });
+  },
+
   goToMyNotes() {
-    if (!this.data.isLoggedIn) {
-      wx.showToast({ title: '请先登录', icon: 'none' });
-      setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
-      return;
-    }
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.switchTab({ url: '/pages/notes/notes' });
   },
-
-  // 跳转到我的分享
   goToMyShares() {
-    if (!this.data.isLoggedIn) {
-      wx.showToast({ title: '请先登录', icon: 'none' });
-      setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
-      return;
-    }
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.navigateTo({ url: '/pages/share/share' });
   },
-
-  // 跳转到学习进度
   goToStats() {
-    if (!this.data.isLoggedIn) {
-      wx.showToast({ title: '请先登录', icon: 'none' });
-      setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
-      return;
-    }
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.switchTab({ url: '/pages/stat/stat' });
   },
-
-  // 退出登录
+  goToLoginWithToast() {
+    wx.showToast({ title: '请先登录', icon: 'none' });
+    setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
+  },
   logout() {
     wx.showModal({
       title: '退出登录',
       content: '确定要退出当前账号吗？',
       success: (res) => {
         if (res.confirm) {
-          wx.clearStorageSync();
-          this.setData({
-            username: '未登录',
-            userId: '',
-            avatarUrl: '',
-            avatarText: '👤',
-            noteCount: 0,
-            isLoggedIn: false
-          });
+          this.clearLoginInfo();
           wx.showToast({ title: '已退出', icon: 'success' });
           setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
         }
       }
     });
   },
-    // ✅ 处理头像更换
-    onChooseAvatar(e) {
-      const { avatarUrl } = e.detail;
-      this.setData({ avatarUrl: avatarUrl });
-      wx.setStorageSync('avatar', avatarUrl);
-      wx.showToast({ title: '头像已更新', icon: 'success' });
-    },
-  
-    // ✅ 处理昵称修改
-    onNicknameChange(e) {
-      const newNickname = e.detail.value;
-      if (!newNickname || newNickname === this.data.username) return;
-      this.setData({ username: newNickname });
-      wx.setStorageSync('username', newNickname);
-      wx.showToast({ title: '昵称已更新', icon: 'success' });
-    },
-
-  // 跳转到登录页
-  goToLogin() {
-    wx.reLaunch({ url: '/pages/login/login' });
-  }
+  goToLogin() { wx.reLaunch({ url: '/pages/login/login' }); }
 });

@@ -1,20 +1,19 @@
 <view class="container">
   <!-- 用户卡片 -->
   <view class="user-card">
-    <!-- 顶部背景装饰 -->
     <view class="card-bg-decor"></view>
     
     <view class="user-info">
-      <!-- 头像：使用 button 包裹但不显示“换”字，改为角标 -->
-      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <!-- 点击头像或昵称，统一跳转 -->
+      <view class="avatar-btn" bindtap="goToEditProfile">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
         <view wx:else class="avatar-circle">{{avatarText}}</view>
-        <view class="avatar-edit-icon">✎</view>
-      </button>
+      </view>
 
-      <view class="user-text">
+      <view class="user-text" bindtap="goToEditProfile">
         <view class="nickname-row">
-          <input type="nickname" class="nickname-input" placeholder="点击设置昵称" value="{{username}}" bindblur="onNicknameChange" />
+          <!-- ✅ 使用 displayName 显示格式化后的名字 -->
+          <text class="nickname-text text-ellipsis">{{displayName}}</text>
         </view>
         <text class="user-id" wx:if="{{userId}}">ID: {{userId}}</text>
         <text class="user-id" wx:else>未登录</text>
@@ -27,7 +26,6 @@
         <text class="stat-num">{{noteCount}}</text>
         <text class="stat-label">笔记总数</text>
       </view>
-      <!-- 预留位置，如果以后有分享数可以加在这 -->
       <view class="stat-divider"></view>
       <view class="stat-item">
         <text class="stat-num">--</text>
@@ -36,41 +34,41 @@
     </view>
   </view>
 
-  <!-- 菜单组 1 -->
-  <view class="menu-group">
-    <view class="menu-item" bindtap="goToMyNotes">
-      <view class="menu-icon-box bg-blue">
-        <image class="menu-icon-img" src="/images/icons/note-active.png" mode="aspectFit"></image>
+  <!-- 已登录菜单 -->
+  <block wx:if="{{isLoggedIn}}">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToMyNotes">
+        <view class="menu-icon-box bg-blue"><image class="menu-icon-img" src="/images/icons/note-active.png" mode="aspectFit"></image></view>
+        <text class="menu-text">我的笔记</text><text class="menu-arrow">›</text>
       </view>
-      <text class="menu-text">我的笔记</text>
-      <text class="menu-arrow">›</text>
-    </view>
-    
-    <view class="menu-item" bindtap="goToMyShares">
-      <view class="menu-icon-box bg-green">
-        <image class="menu-icon-img" src="/images/icons/share.png" mode="aspectFit"></image>
+      <view class="menu-item" bindtap="goToMyShares">
+        <view class="menu-icon-box bg-green"><image class="menu-icon-img" src="/images/icons/share.png" mode="aspectFit"></image></view>
+        <text class="menu-text">我的分享</text><text class="menu-arrow">›</text>
       </view>
-      <text class="menu-text">我的分享</text>
-      <text class="menu-arrow">›</text>
+      <view class="menu-item" bindtap="goToStats">
+        <view class="menu-icon-box bg-purple"><image class="menu-icon-img" src="/images/icons/stat-active.png" mode="aspectFit"></image></view>
+        <text class="menu-text">学习进度</text><text class="menu-arrow">›</text>
+      </view>
     </view>
 
-    <view class="menu-item" bindtap="goToStats">
-      <view class="menu-icon-box bg-purple">
-        <image class="menu-icon-img" src="/images/icons/stat-active.png" mode="aspectFit"></image>
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToEditProfile">
+        <view class="menu-icon-box bg-orange"><image class="menu-icon-img" src="/images/icons/user.png" mode="aspectFit"></image></view>
+        <text class="menu-text">编辑个人资料</text><text class="menu-arrow">›</text>
       </view>
-      <text class="menu-text">学习进度</text>
-      <text class="menu-arrow">›</text>
     </view>
-  </view>
 
-  <!-- 退出登录 -->
-  <view class="menu-group logout-group" wx:if="{{isLoggedIn}}">
-    <view class="menu-item" bindtap="logout">
-      <view class="menu-icon-box danger">
-        <image class="menu-icon-img" src="/images/icons/logout.png" mode="aspectFit"></image>
+    <view class="menu-group logout-group">
+      <view class="menu-item" bindtap="logout">
+        <view class="menu-icon-box danger"><image class="menu-icon-img" src="/images/icons/logout.png" mode="aspectFit"></image></view>
+        <text class="menu-text danger">退出当前账号</text><text class="menu-arrow danger">›</text>
       </view>
-      <text class="menu-text danger">退出当前账号</text>
-      <text class="menu-arrow danger">›</text>
     </view>
+  </block>
+
+  <!-- 未登录状态 -->
+  <view wx:else class="need-login-box" style="margin-top: 60rpx;">
+    <text style="color:#9aa5b5; font-size:28rpx; display:block; margin-bottom:40rpx; text-align:center;">登录后即可享受完整的学习体验</text>
+    <button class="btn-primary" style="width: 80%; border-radius: 9999rpx;" bindtap="goToLogin">立即登录 / 注册</button>
   </view>
 </view>

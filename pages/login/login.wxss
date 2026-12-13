@@ -102,3 +102,45 @@
   font-weight: 500;
   margin-left: 8rpx;
 }
+/* ✅ 新增：隐私协议勾选框样式 */
+.agreement-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid #c0c4cc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  transition: all 0.2s;
+}
+
+.checkbox.checked {
+  background: #1166db;
+  border-color: #1166db;
+}
+
+.checkbox text {
+  color: #ffffff;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+.agreement-text {
+  font-size: 22rpx;
+  color: #9aa5b5;
+}
+
+/* 协议里的超链接颜色 */
+.agreement-text .link-text {
+  color: #1166db;
+  margin: 0 4rpx;
+}

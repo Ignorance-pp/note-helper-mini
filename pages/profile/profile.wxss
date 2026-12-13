@@ -1,12 +1,12 @@
 page {
-  background: #F4F7FA; /* 更柔和的底色 */
+  background: #F4F7FA;
 }
 
 .container {
   padding: 40rpx 32rpx 80rpx;
 }
 
-/* === 用户卡片 (超级卡片) === */
+/* === 用户卡片 === */
 .user-card {
   position: relative;
   background: linear-gradient(135deg, #1E6AFF 0%, #4B9CFF 100%);
@@ -14,17 +14,14 @@ page {
   padding: 56rpx 40rpx;
   color: #ffffff;
   margin-bottom: 40rpx;
-  box-shadow: 0 20rpx 40rpx rgba(30, 106, 255, 0.25); /* 高级投影 */
+  box-shadow: 0 20rpx 40rpx rgba(30, 106, 255, 0.25);
   overflow: hidden;
 }
 
-/* 卡片背景装饰圆圈 */
 .card-bg-decor {
   position: absolute;
-  top: -80rpx;
-  right: -60rpx;
-  width: 300rpx;
-  height: 300rpx;
+  top: -80rpx; right: -60rpx;
+  width: 300rpx; height: 300rpx;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   z-index: 0;
@@ -39,57 +36,33 @@ page {
   z-index: 1;
 }
 
-/* 头像交互 */
 .avatar-btn {
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: none;
-  width: 130rpx;
-  height: 130rpx;
+  width: 130rpx; height: 130rpx;
   border-radius: 50%;
-  position: relative;
   flex-shrink: 0;
   box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.15);
+  display: flex; align-items: center; justify-content: center;
 }
-.avatar-btn::after { border: none; }
 
-.avatar-img, .avatar-circle {
-  width: 130rpx;
-  height: 130rpx;
+.avatar-img {
+  width: 130rpx; height: 130rpx;
   border-radius: 50%;
+  background-color: #ffffff;
   border: 4rpx solid rgba(255, 255, 255, 0.8);
   box-sizing: border-box;
 }
 
 .avatar-circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #EAF3FF;
-  color: #1166DB;
-  font-size: 56rpx;
-  font-weight: bold;
-}
-
-/* 右下角精致小笔图标 */
-.avatar-edit-icon {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 40rpx;
-  height: 40rpx;
-  background: #fff;
-  color: #1166DB;
+  width: 130rpx; height: 130rpx;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20rpx;
-  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  background-color: #ffffff;
+  color: #1166DB;
+  font-size: 56rpx; font-weight: bold;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+  box-sizing: border-box;
 }
 
-/* 昵称输入 */
 .user-text {
   flex: 1;
   display: flex;
@@ -102,13 +75,15 @@ page {
   margin-bottom: 8rpx;
 }
 
-.nickname-input {
+/* 昵称展示 + 截断 */
+.nickname-text {
   font-size: 44rpx;
   font-weight: 700;
   color: #ffffff;
-  height: 60rpx;
-  line-height: 60rpx;
-  /* 去掉虚线，改用选中状态或 placeholder 提示 */
+  max-width: 360rpx; /* ✅ 限制最大宽度，防撑破 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .user-id {
@@ -126,7 +101,7 @@ page {
   display: flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px); /* 磨砂玻璃 */
+  backdrop-filter: blur(10px);
   border-radius: 24rpx;
   padding: 24rpx 0;
   position: relative;
@@ -135,28 +110,22 @@ page {
 
 .stat-item {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
 }
 
 .stat-divider {
-  width: 2rpx;
-  height: 50rpx;
+  width: 2rpx; height: 50rpx;
   background: rgba(255, 255, 255, 0.2);
 }
 
 .stat-num {
-  font-size: 40rpx;
-  font-weight: 800;
-  margin-bottom: 4rpx;
+  font-size: 40rpx; font-weight: 800; margin-bottom: 4rpx;
   font-family: 'DIN Alternate', sans-serif;
 }
 
 .stat-label {
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 24rpx; color: rgba(255, 255, 255, 0.9);
 }
 
 /* === 菜单组 === */
@@ -165,75 +134,39 @@ page {
   border-radius: 32rpx;
   margin-bottom: 32rpx;
   overflow: hidden;
-  box-shadow: 0 6rpx 24rpx rgba(30, 106, 255, 0.04); /* 极浅阴影 */
+  box-shadow: 0 6rpx 24rpx rgba(30, 106, 255, 0.04);
 }
 
 .menu-item {
-  display: flex;
-  align-items: center;
-  padding: 32rpx;
-  position: relative;
-  transition: background 0.2s;
+  display: flex; align-items: center; padding: 32rpx;
+  position: relative; transition: background 0.2s;
 }
 
-.menu-item:active {
-  background: #F8FAFC;
-}
+.menu-item:active { background: #F8FAFC; }
 
-/* 纤细的下边线 */
 .menu-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  left: 100rpx;
-  right: 32rpx;
-  bottom: 0;
-  height: 1rpx;
+  content: ''; position: absolute;
+  left: 100rpx; right: 32rpx; bottom: 0; height: 1rpx;
   background: #F0F4F8;
 }
 
-/* 图标背景块 (马卡龙色系) */
 .menu-icon-box {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 20rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 24rpx;
-  flex-shrink: 0;
+  width: 64rpx; height: 64rpx; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 24rpx; flex-shrink: 0;
 }
 
 .bg-blue { background: #EAF3FF; }
 .bg-green { background: #EAFBF3; }
 .bg-purple { background: #F4EAFF; }
+.bg-orange { background: #FFF3E0; }
 .bg-danger { background: #FFEFF0; }
 
-.menu-icon-img {
-  width: 36rpx;
-  height: 36rpx;
-}
+.menu-icon-img { width: 36rpx; height: 36rpx; }
 
-.menu-text {
-  flex: 1;
-  font-size: 30rpx;
-  font-weight: 500;
-  color: #1a1a1a;
-}
+.menu-text { flex: 1; font-size: 30rpx; font-weight: 500; color: #1a1a1a; }
+.menu-text.danger { color: #EF4444; }
+.menu-arrow { font-size: 36rpx; color: #D1D5DB; font-weight: 300; }
+.menu-arrow.danger { color: #FCA5A5; }
 
-.menu-text.danger {
-  color: #EF4444;
-}
-
-.menu-arrow {
-  font-size: 36rpx;
-  color: #D1D5DB;
-  font-weight: 300;
-}
-
-.menu-arrow.danger {
-  color: #FCA5A5;
-}
-
-.logout-group {
-  margin-top: 40rpx;
-}
+.logout-group { margin-top: 40rpx; }
