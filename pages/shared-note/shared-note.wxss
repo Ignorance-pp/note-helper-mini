@@ -203,7 +203,7 @@ page {
   border-top: 1rpx solid #eef2f7;
 }
 
-/* ===== 高级动态悬浮球 ===== */
+/* ===== 悬浮球 ===== */
 .ai-float-container {
   position: fixed;
   right: 40rpx;
@@ -214,11 +214,9 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* 整体上下浮动的呼吸感 */
   animation: floatUp 3s ease-in-out infinite alternate;
 }
 
-/* 底部脉冲波纹 */
 .pulse-ring {
   position: absolute;
   width: 100%;
@@ -228,35 +226,33 @@ page {
   animation: pulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
-/* 主体按钮 */
 .ai-float-btn {
   position: relative;
   width: 100rpx;
   height: 100rpx;
-  background: linear-gradient(135deg, #2b5cff, #00e5ff); /* 蓝青渐变色 */
+  background: linear-gradient(135deg, #2b5cff, #00e5ff);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 10rpx 30rpx rgba(43, 92, 255, 0.4), inset 0 -4rpx 10rpx rgba(0,0,0,0.1);
   z-index: 2;
+  overflow: hidden;
 }
 
-/* 纯 CSS 机器人脸 */
 .robot-face {
   display: flex;
   gap: 16rpx;
 }
+
 .robot-eye {
   width: 12rpx;
   height: 24rpx;
   background: #ffffff;
   border-radius: 12rpx;
-  /* 眼睛眨眼动画 */
   animation: blink 4s infinite;
 }
 
-/* 动画帧 */
 @keyframes floatUp {
   0% { transform: translateY(0); }
   100% { transform: translateY(-16rpx); }
@@ -271,11 +267,8 @@ page {
   0%, 96%, 98% { transform: scaleY(1); }
   97% { transform: scaleY(0.1); }
 }
-.ai-icon {
-  font-size: 48rpx;
-}
 
-/* ===== 半屏聊天面板 ===== */
+/* ===== 聊天面板 ===== */
 .ai-chat-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -285,14 +278,17 @@ page {
   flex-direction: column;
   justify-content: flex-end;
 }
+
 .ai-chat-panel {
   background: #F6F9FC;
   border-radius: 32rpx 32rpx 0 0;
-  height: 70vh; /* 占屏幕 70% */
+  height: 70vh;
   display: flex;
   flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom);
+  overflow: hidden;
 }
+
 .ai-chat-header {
   padding: 32rpx;
   background: #ffffff;
@@ -301,22 +297,29 @@ page {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1rpx solid #eef2f7;
+  flex-shrink: 0;
 }
+
 .ai-chat-title {
   font-size: 30rpx;
   font-weight: 600;
   color: #1a1a1a;
 }
+
 .ai-chat-close {
   font-size: 48rpx;
   color: #9aa5b5;
   line-height: 1;
 }
+
 .ai-chat-content {
   flex: 1;
+  min-height: 0;
   padding: 32rpx;
   box-sizing: border-box;
+  overflow-y: auto;
 }
+
 .ai-welcome {
   background: #eaf3ff;
   color: #1166db;
@@ -326,12 +329,21 @@ page {
   line-height: 1.6;
   margin-bottom: 24rpx;
 }
+
 .ai-msg-row {
   display: flex;
+  align-items: flex-start;
   margin-bottom: 24rpx;
 }
-.ai-msg-row.user { justify-content: flex-end; }
-.ai-msg-row.ai { justify-content: flex-start; }
+
+.ai-msg-row.user {
+  justify-content: flex-end;
+}
+
+.ai-msg-row.ai {
+  justify-content: flex-start;
+}
+
 .ai-bubble {
   max-width: 80%;
   padding: 20rpx 24rpx;
@@ -340,23 +352,28 @@ page {
   line-height: 1.6;
   word-break: break-all;
 }
+
 .user-bubble {
   background: #1166db;
   color: #ffffff;
   border-top-right-radius: 4rpx;
 }
+
 .ai-bubble-ai {
   background: #ffffff;
   color: #1a1a1a;
   border-top-left-radius: 4rpx;
 }
+
 .ai-chat-input-area {
   display: flex;
   padding: 20rpx 32rpx;
   background: #ffffff;
   border-top: 1rpx solid #eef2f7;
   gap: 16rpx;
+  flex-shrink: 0;
 }
+
 .ai-chat-input {
   flex: 1;
   height: 80rpx;
@@ -365,6 +382,7 @@ page {
   padding: 0 32rpx;
   font-size: 28rpx;
 }
+
 .ai-send-btn {
   height: 80rpx;
   padding: 0 40rpx;
@@ -376,3 +394,48 @@ page {
   justify-content: center;
   font-size: 28rpx;
 }
+
+/* AI 头像：默认给蓝色渐变，避免白底白眼睛看不见 */
+.msg-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2b5cff, #00e5ff);
+  border: 1rpx solid #eee;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robot-face-small {
+  display: flex;
+  gap: 8rpx;
+}
+
+.robot-eye-small {
+  width: 8rpx;
+  height: 16rpx;
+  background: #fff;
+  border-radius: 8rpx;
+  animation: blink 4s infinite;
+}
+
+.ai-float-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 系统预设颜色 */
+.sys-blue { background: linear-gradient(135deg, #2b5cff, #00e5ff); }
+.sys-purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+.sys-orange { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.sys-green { background: linear-gradient(135deg, #10b981, #34d399); }
+.sys-pink { background: linear-gradient(135deg, #ec4899, #f472b6); }
+.sys-cyan { background: linear-gradient(135deg, #06b6d4, #67e8f9); }
+.sys-red { background: linear-gradient(135deg, #ef4444, #f87171); }
+.sys-gold { background: linear-gradient(135deg, #d97706, #fbbf24); }

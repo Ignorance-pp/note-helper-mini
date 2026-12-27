@@ -562,3 +562,9 @@ page {
 .line-hover {
   background-color: #f0f5fb !important;
 }
+.note-line {
+  padding: 8rpx 4rpx;
+  border-radius: 8rpx;
+  line-height: 1.6;
+  margin-bottom: 4rpx;
+}

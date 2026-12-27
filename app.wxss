@@ -1,4 +1,5 @@
 /* 全局变量与基础样式 */
+@import "./miniprogram_npm/@rojer/katex-mini/index.wxss";
 page {
   background-color: #F6F9FC;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;

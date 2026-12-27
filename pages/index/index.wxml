@@ -13,36 +13,43 @@
   <!-- 对话区 -->
   <scroll-view class="chat-content" scroll-y="true" scroll-with-animation="true">
     <view class="welcome-banner">
-      <view class="welcome-icon">
-        <text class="icon-text">AI</text>
+      <!-- ✅ 欢迎页大图标：统一使用 aiAvatarObj 结构 -->
+      <view class="welcome-icon {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
+        <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
+        <view wx:else class="robot-face-large">
+          <view class="robot-eye-large"></view>
+          <view class="robot-eye-large"></view>
+        </view>
       </view>
       <text class="welcome-title">你好，我是你的学习助手</text>
       <text class="welcome-desc">点击下方按钮上传图片，输入问题向我提问</text>
     </view>
 
     <block wx:for="{{messages}}" wx:key="index">
-      <!--  user 消息：可能带图片 -->
+      <!-- user 消息 -->
       <view wx:if="{{item.type === 'user'}}" class="msg-row user-msg">
         <view class="user-msg-content">
-          <!-- 图片列表 -->
           <view class="msg-images" wx:if="{{item.images && item.images.length > 0}}">
             <view class="msg-image-item" wx:for="{{item.images}}" wx:for-item="img" wx:for-index="imgIdx" wx:key="imgIdx"
                   bindtap="previewMessageImage" data-msg-index="{{index}}" data-img-index="{{imgIdx}}">
               <image class="msg-image" src="{{img}}" mode="aspectFill"></image>
             </view>
           </view>
-          <!-- 文字内容 -->
           <view class="bubble user-bubble" wx:if="{{item.content}}">{{item.content}}</view>
         </view>
       </view>
       
-            <!-- ai 消息 -->
-            <view wx:else class="msg-row ai-msg">
-        <view class="avatar">
-          <text class="avatar-text">AI</text>
+      <!-- ai 消息 -->
+      <view wx:else class="msg-row ai-msg">
+        <!-- ✅ 动态 AI 形象头像：使用 aiAvatarObj 控制图片/颜色/色号 -->
+        <view class="avatar {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
+          <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
+          <view wx:else class="robot-face-small">
+            <view class="robot-eye-small"></view>
+            <view class="robot-eye-small"></view>
+          </view>
         </view>
         <view class="bubble ai-bubble">
-          <!-- ✅ 使用 rich-text 渲染 Markdown 格式 -->
           <rich-text nodes="{{item.parsedContent || item.content}}"></rich-text>
         </view>
       </view>
@@ -52,13 +59,12 @@
   
   <!-- 底部输入区 -->
   <view class="chat-input-area">
-    <!-- ✅ 新增：快捷提问模板 -->
     <scroll-view class="quick-prompts" scroll-x="true" show-scrollbar="false">
       <view class="prompt-chip" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">📝 总结重点</view>
       <view class="prompt-chip" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">📚 结合笔记解释</view>
       <view class="prompt-chip" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">❓ 出题考我</view>
     </scroll-view>
-    <!--  多图预览区（横向滚动） -->
+
     <view class="attachment-preview" wx:if="{{imagePaths.length > 0}}">
       <scroll-view class="preview-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
         <view class="preview-item" wx:for="{{imagePaths}}" wx:key="index">

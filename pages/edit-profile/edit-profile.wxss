@@ -1,130 +1,227 @@
-page {
-  background: #F4F7FA;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-}
-
+page { background: #F4F7FA; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
 .edit-page { padding: 30rpx; }
-
-.list-group {
-  background: #ffffff;
-  border-radius: 24rpx;
-  overflow: hidden;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
-}
-
-.list-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between; /* ✅ 强制左右两端对齐 */
-  padding: 32rpx;
-  position: relative;
-}
-
+.list-group { background: #fff; border-radius: 24rpx; overflow: hidden; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03); }
+.list-item { display: flex; align-items: center; justify-content: space-between; padding: 32rpx; position: relative; }
 .list-item:active { background: #fafafa; }
-
-.list-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  left: 32rpx; right: 32rpx; bottom: 0;
-  height: 1rpx; background: #f0f2f5;
-}
-
-.item-label {
-  font-size: 30rpx; color: #333; font-weight: 500; 
-}
-
-.item-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex: 1; /* ✅ 让右侧容器占满剩余空间，把内容推到最右侧 */
-}
-
-.item-value {
-  font-size: 30rpx; color: #666; text-align: right;
-}
-
-.arrow {
-  font-size: 36rpx; color: #ccc; margin-left: 16rpx; font-family: Arial, sans-serif;
-}
-
-.avatar-btn-wrapper {
-  flex: 1; display: flex; justify-content: flex-end; padding: 0; margin: 0; background: transparent;
-}
+.list-item:not(:last-child)::after { content: ''; position: absolute; left: 32rpx; right: 32rpx; bottom: 0; height: 1rpx; background: #f0f2f5; }
+.item-label { font-size: 30rpx; color: #333; font-weight: 500; }
+.item-right { display: flex; align-items: center; justify-content: flex-end; flex: 1; }
+.item-value { font-size: 30rpx; color: #666; text-align: right; }
+.arrow { font-size: 36rpx; color: #ccc; margin-left: 16rpx; font-family: Arial, sans-serif; }
+.avatar-btn-wrapper { flex: 1; display: flex; justify-content: flex-end; padding: 0; margin: 0; background: transparent; }
 .avatar-btn-wrapper::after { border: none; }
+.avatar-img, .avatar-circle-edit { width: 100rpx; height: 100rpx; border-radius: 50%; border: 2rpx solid #eee; background: #fff; box-sizing: border-box; }
+.avatar-circle-edit { background: #EAF3FF; color: #1166DB; display: flex; align-items: center; justify-content: center; font-size: 40rpx; font-weight: bold; }
+.text-ellipsis { max-width: 380rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.avatar-img, .avatar-circle-edit {
-  width: 100rpx; height: 100rpx; border-radius: 50%; border: 2rpx solid #eee; background: #fff; box-sizing: border-box;
-}
-
-.avatar-circle-edit {
-  background: #EAF3FF; color: #1166DB; display: flex; align-items: center; justify-content: center; font-size: 40rpx; font-weight: bold;
-}
-
-.text-ellipsis {
-  max-width: 380rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-
-/* ================= 弹窗样式 ================= */
-.modal-mask {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); z-index: 9999;
-  display: flex; align-items: center; justify-content: center;
-}
-
-.modal-content {
-  width: 600rpx; background: #ffffff; border-radius: 32rpx; padding: 48rpx 40rpx; box-sizing: border-box;
-  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes popIn {
-  from { transform: scale(0.9); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
+/* ================= 弹窗通用 ================= */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.modal-content { width: 600rpx; background: #fff; border-radius: 32rpx; padding: 48rpx 40rpx; box-sizing: border-box; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .modal-header { text-align: center; margin-bottom: 36rpx; }
 .modal-title { display: block; font-size: 36rpx; font-weight: 700; color: #1a1a1a; margin-bottom: 8rpx; }
 .modal-subtitle { font-size: 24rpx; color: #9aa5b5; }
-
-/* ✅ 修复输入框排版 */
-.input-box {
-  background: #F4F7FA;
-  border-radius: 16rpx;
-  padding: 0 32rpx;
-  margin-bottom: 24rpx;
-  height: 100rpx;
-  display: flex;
-  align-items: center;
-}
-.modal-input {
-  width: 100%; height: 100%; font-size: 32rpx; color: #1a1a1a; background: transparent;
-}
-
-.wx-helper-box {
-  background: #F2FBF7;
-  border-radius: 16rpx;
-  padding: 20rpx;
-  margin-bottom: 30rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.wx-btn {
-  display: flex; align-items: center; color: #07C160; font-size: 28rpx; font-weight: 600; margin-bottom: 8rpx;
-}
+.input-box { background: #F4F7FA; border-radius: 16rpx; padding: 0 32rpx; margin-bottom: 24rpx; height: 100rpx; display: flex; align-items: center; }
+.modal-input { width: 100%; height: 100%; font-size: 32rpx; color: #1a1a1a; background: transparent; }
+.wx-helper-box { background: #F2FBF7; border-radius: 16rpx; padding: 20rpx; margin-bottom: 30rpx; display: flex; flex-direction: column; align-items: center; }
+.wx-btn { display: flex; align-items: center; color: #07C160; font-size: 28rpx; font-weight: 600; margin-bottom: 8rpx; }
 .wx-icon { margin-right: 8rpx; }
-.wx-tip {
-  font-size: 20rpx; color: #8BA89A; line-height: 1.4; text-align: center;
-}
-
-.modal-actions {
-  display: flex; justify-content: space-between; gap: 24rpx;
-}
-
-.btn-cancel, .btn-confirm {
-  flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 9999rpx; font-size: 30rpx; font-weight: 500; margin: 0; padding: 0;
-}
-
+.modal-actions { display: flex; justify-content: space-between; gap: 24rpx; }
+.btn-cancel, .btn-confirm { flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 9999rpx; font-size: 30rpx; font-weight: 500; margin: 0; padding: 0; }
 .btn-cancel { background: #F4F7FA; color: #6b7280; }
 .btn-cancel::after, .btn-confirm::after { border: none; }
 .btn-confirm { background: #1166DB; color: #ffffff; box-shadow: 0 6rpx 20rpx rgba(17, 102, 219, 0.25); }
+
+/* ================= AI 形象选择器抽屉 ================= */
+.ai-drawer-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 9999; display: flex; flex-direction: column; justify-content: flex-end; }
+.ai-drawer { background: #fff; border-radius: 40rpx 40rpx 0 0; padding: 40rpx 32rpx 60rpx; animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.drawer-title { font-size: 36rpx; font-weight: 700; color: #1a1a1a; }
+.drawer-close { font-size: 48rpx; color: #999; }
+.drawer-subtitle { display: block; font-size: 24rpx; color: #9aa5b5; margin-bottom: 32rpx; }
+.section-label { font-size: 26rpx; font-weight: 600; color: #333; margin-bottom: 20rpx; }
+
+.preset-grid { display: flex; flex-wrap: wrap; gap: 24rpx; margin-bottom: 40rpx; }
+.preset-item { width: calc(25% - 18rpx); display: flex; flex-direction: column; align-items: center; }
+.preset-preview { width: 110rpx; height: 110rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08); }
+.sys-blue { background: linear-gradient(135deg, #2b5cff, #00e5ff); }
+.sys-purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+.sys-orange { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.sys-green { background: linear-gradient(135deg, #10b981, #34d399); }
+.preset-name { font-size: 24rpx; color: #666; }
+
+.action-row { display: flex; gap: 24rpx; }
+.action-card { flex: 1; background: #F4F7FA; border-radius: 24rpx; padding: 32rpx; display: flex; flex-direction: column; align-items: center; }
+.action-card.ai-gen { background: #F0F7FF; border: 2rpx dashed #1166DB; }
+.action-icon { font-size: 48rpx; margin-bottom: 12rpx; }
+.action-text { font-size: 28rpx; font-weight: 600; color: #1a1a1a; margin-bottom: 4rpx; }
+.action-desc { font-size: 22rpx; color: #9aa5b5; }
+
+/* 列表里的迷你预览 */
+.mini-ai-preview { width: 80rpx; height: 80rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.mini-robot { display: flex; gap: 8rpx; }
+.mini-robot .robot-eye { width: 8rpx; height: 16rpx; background: #fff; border-radius: 8rpx; animation: blink 4s infinite; }
+/* ...保留原有样式... */
+
+/* ✅ 补齐 8 种系统预设颜色 */
+.sys-blue { background: linear-gradient(135deg, #2b5cff, #00e5ff); }
+.sys-purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+.sys-orange { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.sys-green { background: linear-gradient(135deg, #10b981, #34d399); }
+.sys-pink { background: linear-gradient(135deg, #ec4899, #f472b6); }
+.sys-cyan { background: linear-gradient(135deg, #06b6d4, #67e8f9); }
+.sys-red { background: linear-gradient(135deg, #ef4444, #f87171); }
+.sys-gold { background: linear-gradient(135deg, #d97706, #fbbf24); }
+
+/* ✅ AI 提示词输入框 */
+.ai-prompt-input {
+  width: 100%;
+  height: 88rpx;
+  background: #F4F7FA;
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  margin-bottom: 28rpx;
+}
+
+.color-wheel {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+}
+
+/* 连续色相环 */
+.color-wheel-ring {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000
+  );
+  /* 中间挖空成环 */
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+  mask: radial-gradient(circle, transparent 52%, #000 54%);
+}
+
+.color-wheel-center {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.15);
+  z-index: 2;
+  transition: background 0.1s;
+}
+
+.color-wheel-cursor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26rpx;
+  height: 26rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 4rpx solid #333;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+  z-index: 3;
+  pointer-events: none;
+  transition: transform 0.15s;
+}
+
+.color-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.color-preview {
+  width: 100%;
+  height: 60rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #e5e7eb;
+}
+
+.color-input {
+  width: 100%;
+  height: 68rpx;
+  background: #F4F7FA;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.color-apply-btn {
+  height: 68rpx;
+  line-height: 68rpx;
+  border-radius: 9999rpx;
+  background: #1166DB;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+.color-apply-btn::after { border: none; }
+/* ✅ 列表里的 AI 预览：保证眼睛完整显示 */
+.ai-preview-circle {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2rpx solid #eee;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.ai-preview-robot {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+}
+
+.ai-preview-eye {
+  width: 10rpx;
+  height: 20rpx;
+  background: #fff;
+  border-radius: 10rpx;
+  animation: blink 4s infinite;
+}
+
+.ai-preview-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2rpx solid #eee;
+  box-sizing: border-box;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  0%, 96%, 98% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}

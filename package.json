@@ -1,0 +1,26 @@
+{
+  "name": "note-helper-mini",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "dependencies": {
+    "@rojer/katex-mini": "^1.3.4",
+    "katex": "^0.16.11",
+    "mp-html": "^2.5.3"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ignorance-pp/note-helper-mini.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ignorance-pp/note-helper-mini/issues"
+  },
+  "homepage": "https://github.com/Ignorance-pp/note-helper-mini#readme"
+}

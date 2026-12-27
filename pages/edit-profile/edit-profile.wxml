@@ -3,17 +3,14 @@
     <!-- 头像 -->
     <view class="list-item">
       <text class="item-label">头像</text>
-      
       <button wx:if="{{isWxLogin}}" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" class="avatar-btn-wrapper">
         <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
         <view wx:else class="avatar-circle-edit">{{avatarText}}</view>
       </button>
-      
       <view wx:else bindtap="chooseLocalAvatar" class="avatar-btn-wrapper">
         <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
         <view wx:else class="avatar-circle-edit">{{avatarText}}</view>
       </view>
-      
       <text class="arrow">›</text>
     </view>
 
@@ -36,6 +33,23 @@
   </view>
 
   <view class="list-group" style="margin-top: 30rpx;">
+    <!-- AI助教形象（✅ 预览使用新容器，避免眼睛被裁剪） -->
+    <view class="list-item" bindtap="openAiSelector">
+      <text class="item-label">AI助教形象</text>
+      <view class="item-right">
+        <view wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-preview-img">
+          <image class="ai-preview-img" src="{{aiAvatarObj.url}}" mode="aspectFill" binderror="onAiImgError"></image>
+        </view>
+        <view wx:else class="ai-preview-circle {{aiAvatarObj.cls}}" style="{{aiAvatarObj.style}}">
+          <view class="ai-preview-robot">
+            <view class="ai-preview-eye"></view>
+            <view class="ai-preview-eye"></view>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
     <!-- 修改密码 -->
     <view class="list-item" bindtap="openPwdModal">
       <text class="item-label">修改密码</text>
@@ -47,35 +61,75 @@
   </view>
 </view>
 
-<!-- ✅ 优化后的修改昵称弹窗 -->
+<!-- ✅ AI 形象选择器底部抽屉 -->
+<view class="ai-drawer-mask" wx:if="{{showAiSelector}}" bindtap="closeAiSelector">
+  <view class="ai-drawer" catchtap="stopPropagation">
+    <view class="drawer-header">
+      <text class="drawer-title">AI 助教形象工坊</text>
+      <text class="drawer-close" bindtap="closeAiSelector">×</text>
+    </view>
+    <text class="drawer-subtitle">选择预设、自定义颜色、上传照片或 AI 生成</text>
+
+    <!-- 系统预设颜色 -->
+    <view class="section-label">系统配色预设</view>
+    <view class="preset-grid">
+      <view class="preset-item" wx:for="{{sysAiList}}" wx:key="id" bindtap="selectSystemAi" data-id="{{item.id}}">
+        <view class="preset-preview {{item.cls}}">
+          <view class="robot-face"><view class="robot-eye"></view><view class="robot-eye"></view></view>
+        </view>
+        <text class="preset-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- ✅ 连续色相圆盘 -->
+    <view class="section-label">自定义颜色</view>
+    <view class="color-picker">
+      <view class="color-wheel" bindtap="onWheelTap">
+        <view class="color-wheel-ring"></view>
+        <view class="color-wheel-center" style="background: {{customColor || '#1166DB'}};"></view>
+        <view class="color-wheel-cursor" style="transform: translate(-50%, -50%) rotate({{wheelAngle}}deg) translateY(-100rpx) rotate(-{{wheelAngle}}deg);"></view>
+      </view>
+
+      <view class="color-controls">
+        <view class="color-preview" style="background: {{customColor || '#1166DB'}};"></view>
+        <input class="color-input" type="text" placeholder="#1166DB" value="{{customColor}}" bindinput="onColorInput" maxlength="7"/>
+        <button class="color-apply-btn" bindtap="applyCustomColor">应用配色</button>
+      </view>
+    </view>
+
+    <!-- AI 生成提示词 -->
+    <view class="section-label">AI 生成定制（可选提示词）</view>
+    <input class="ai-prompt-input" placeholder="如：可爱的蓝色机器人，带微笑" value="{{aiPrompt}}" bindinput="onAiPromptInput" maxlength="30" />
+
+    <!-- 上传 & AI -->
+    <view class="action-row">
+      <view class="action-card" bindtap="uploadCustomAi">
+        <text class="action-icon">📁</text>
+        <text class="action-text">上传照片</text>
+        <text class="action-desc">支持相册/拍照</text>
+      </view>
+      <view class="action-card ai-gen" bindtap="generateAiAvatar">
+        <text class="action-icon">✨</text>
+        <text class="action-text">AI 随机生成</text>
+        <text class="action-desc">一键定制机器人</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 修改昵称弹窗 -->
 <view class="modal-mask" wx:if="{{showNicknameModal}}" bindtap="closeNicknameModal">
   <view class="modal-content" catchtap="stopPropagation">
     <view class="modal-header">
       <text class="modal-title">修改昵称</text>
       <text class="modal-subtitle">好的昵称更容易让人记住哦</text>
     </view>
-    
-    <!-- ✅ 核心修改：type="nickname" 会唤起微信键盘的快捷选项 -->
     <view class="input-box">
-      <input 
-        class="modal-input" 
-        type="nickname" 
-        placeholder="请输入或使用微信昵称" 
-        value="{{tempNickname}}" 
-        bindinput="onNicknameInput" 
-        bindblur="onNicknameBlur"
-        maxlength="15" 
-      />
+      <input class="modal-input" type="nickname" placeholder="请输入或使用微信昵称" value="{{tempNickname}}" bindinput="onNicknameInput" bindblur="onNicknameBlur" maxlength="15" />
     </view>
-    
-    <!-- 保留随机生成，作为演示保底 -->
     <view wx:if="{{isWxLogin}}" class="wx-helper-box" bindtap="useRandomNickname">
-      <view class="wx-btn">
-        <text class="wx-icon">✨</text>
-        <text>一键生成随机昵称</text>
-      </view>
+      <view class="wx-btn"><text class="wx-icon">✨</text><text>一键生成随机昵称</text></view>
     </view>
-
     <view class="modal-actions">
       <button class="btn-cancel" bindtap="closeNicknameModal">取消</button>
       <button class="btn-confirm" bindtap="saveNickname">保存</button>
@@ -90,7 +144,6 @@
       <text class="modal-title">修改密码</text>
       <text class="modal-subtitle">定期更换密码，保障账号安全</text>
     </view>
-    
     <view class="input-group">
       <view class="input-box">
         <input class="modal-input" password placeholder="请输入原密码" value="{{oldPwd}}" bindinput="onOldPwdInput" />
@@ -99,7 +152,6 @@
         <input class="modal-input" password placeholder="设置新密码（至少8位含字母数字）" value="{{newPwd}}" bindinput="onNewPwdInput" />
       </view>
     </view>
-
     <view class="modal-actions">
       <button class="btn-cancel" bindtap="closePwdModal">取消</button>
       <button class="btn-confirm" bindtap="savePwd">确认修改</button>

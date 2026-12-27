@@ -105,7 +105,20 @@ Page({
   },
 
   onAvatarError() {
-    this.setData({ avatarUrl: '/images/default-avatar.png' }); 
+    console.warn('头像加载失败，清理死链并重新拉取');
+    wx.removeStorageSync('avatar');
+    this.setData({ avatarUrl: '/images/default-avatar.png' });
+    this.fetchUserInfo(); // 重新从后端拉真实头像
+  },
+
+  async fetchUserInfo() {
+    try {
+      const res = await request.get('/user/info');
+      if (res && res.avatar && res.avatar.startsWith('http')) {
+        wx.setStorageSync('avatar', res.avatar);
+        this.setData({ avatarUrl: res.avatar });
+      }
+    } catch (e) {}
   },
 
   goToEditProfile() {
