@@ -10,7 +10,8 @@
     "pages/detail/detail",
     "pages/share/share",
     "pages/shared-note/shared-note",
-    "pages/edit-profile/edit-profile"
+    "pages/edit-profile/edit-profile",
+    "pages/note-edit/note-edit"
   ],
   "tabBar": {
     "color": "#9aa5b5",

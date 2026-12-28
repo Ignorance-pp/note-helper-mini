@@ -568,3 +568,16 @@ page {
   line-height: 1.6;
   margin-bottom: 4rpx;
 }
+.edit-btn {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  background: #eaf3ff;
+  border-radius: 9999rpx;
+}
+
+.edit-text {
+  font-size: 26rpx;
+  color: #1166db;
+  font-weight: 500;
+}

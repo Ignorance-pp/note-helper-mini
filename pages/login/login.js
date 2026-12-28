@@ -48,8 +48,12 @@ Page({
           if (data.avatar) wx.setStorageSync('avatar', data.avatar);
           else wx.removeStorageSync('avatar');
 
+          // ✅ 同步 AI 助教形象，退出重登后不丢失
+          if (data.aiAvatar) wx.setStorageSync('aiAvatar', data.aiAvatar);
+          else wx.removeStorageSync('aiAvatar');
+
           wx.showToast({ title: '登录成功', icon: 'success' });
-          setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1000);
+          setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1500);
         } else {
           wx.showToast({ title: res.data.msg || '登录失败', icon: 'none' });
         }
@@ -106,10 +110,14 @@ Page({
                 wx.setStorageSync('username', finalName);
                 wx.setStorageSync('avatar', finalAvatar);
 
+                // ✅ 同步 AI 助教形象
+                if (data.aiAvatar) wx.setStorageSync('aiAvatar', data.aiAvatar);
+                else wx.removeStorageSync('aiAvatar');
+
                 wx.hideLoading();
                 that.setData({ isLoading: false });
                 wx.showToast({ title: '登录成功', icon: 'success' });
-                setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1000);
+                setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1500);
               } else {
                 wx.hideLoading();
                 that.setData({ isLoading: false });

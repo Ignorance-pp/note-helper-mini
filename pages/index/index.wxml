@@ -13,7 +13,6 @@
   <!-- 对话区 -->
   <scroll-view class="chat-content" scroll-y="true" scroll-with-animation="true">
     <view class="welcome-banner">
-      <!-- ✅ 欢迎页大图标：统一使用 aiAvatarObj 结构 -->
       <view class="welcome-icon {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
         <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
         <view wx:else class="robot-face-large">
@@ -38,10 +37,9 @@
           <view class="bubble user-bubble" wx:if="{{item.content}}">{{item.content}}</view>
         </view>
       </view>
-      
+
       <!-- ai 消息 -->
       <view wx:else class="msg-row ai-msg">
-        <!-- ✅ 动态 AI 形象头像：使用 aiAvatarObj 控制图片/颜色/色号 -->
         <view class="avatar {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
           <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
           <view wx:else class="robot-face-small">
@@ -54,17 +52,25 @@
         </view>
       </view>
     </block>
-    <view style="height: 40rpx;"></view>
+    <view style="height: 20rpx;"></view>
   </scroll-view>
-  
+
   <!-- 底部输入区 -->
   <view class="chat-input-area">
+    <!-- 快捷提问：输入行上方 -->
     <scroll-view class="quick-prompts" scroll-x="true" show-scrollbar="false">
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">📝 总结重点</view>
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">📚 结合笔记解释</view>
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">❓ 出题考我</view>
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">
+        <text class="prompt-chip-title">总结重点</text>
+      </view>
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">
+        <text class="prompt-chip-title">结合笔记解释</text>
+      </view>
+      <view class="prompt-chip" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">
+        <text class="prompt-chip-title">出题考我</text>
+      </view>
     </scroll-view>
 
+    <!-- 图片预览 -->
     <view class="attachment-preview" wx:if="{{imagePaths.length > 0}}">
       <scroll-view class="preview-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
         <view class="preview-item" wx:for="{{imagePaths}}" wx:key="index">
@@ -83,21 +89,21 @@
       </view>
     </view>
 
+    <!-- 输入行：贴底 -->
     <view class="input-row">
       <view class="attach-btn" bindtap="takePhoto">
         <image class="attach-img" src="/images/icons/camera.png" mode="aspectFit"></image>
-        <text class="attach-text">拍照</text>
       </view>
-      <input 
-        class="chat-input" 
-        placeholder="{{imagePaths.length > 0 ? '输入问题...' : '输入问题或上传图片...'}}" 
+      <input
+        class="chat-input"
+        placeholder="{{imagePaths.length > 0 ? '输入问题...' : '输入问题或上传图片...'}}"
         placeholder-class="input-placeholder"
-        bindinput="handleQuestionInput" 
+        bindinput="handleQuestionInput"
         value="{{question}}"
         confirm-type="send"
         bindconfirm="sendMessage"
       />
-      <view class="send-btn" bindtap="sendMessage">
+      <view class="send-btn {{question || imagePaths.length > 0 ? 'active' : ''}}" bindtap="sendMessage">
         <text class="send-text">发送</text>
       </view>
     </view>

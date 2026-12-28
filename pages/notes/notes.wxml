@@ -1,8 +1,13 @@
 <view class="container">
-  <!-- 顶部标题 -->
-  <view class="page-header">
+   <!-- 顶部标题 -->
+   <view class="page-header">
     <text class="page-title">我的笔记</text>
-    <text class="page-subtitle">{{noteCount}} / {{totalCount}}</text>
+    <view class="header-right-actions">
+      <text class="page-subtitle">{{noteCount}} / {{totalCount}}</text>
+      <view class="add-note-btn" bindtap="goToCreateNote">
+        <text class="add-note-text">+ 新建</text>
+      </view>
+    </view>
   </view>
 
   <!-- 课程分类 -->

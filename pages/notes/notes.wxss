@@ -257,4 +257,21 @@ page {
   font-size: 24rpx;
   color: #9aa5b5;
   text-align: center;
+}.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.add-note-btn {
+  padding: 10rpx 24rpx;
+  background: #1166db;
+  border-radius: 9999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.2);
+}
+
+.add-note-text {
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 500;
 }

@@ -1,0 +1,373 @@
+page {
+  background: #F6F9FC;
+  height: 100vh;
+}
+
+.editor-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F6F9FC;
+}
+
+/* 顶部栏 */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #eef2f7;
+  flex-shrink: 0;
+}
+
+.header-left {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 56rpx;
+  color: #1a1a1a;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.preview-toggle-btn {
+  padding: 10rpx 24rpx;
+  background: #eaf3ff;
+  color: #1166db;
+  border-radius: 9999rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  margin-right: 16rpx;
+}
+
+.save-btn {
+  padding: 12rpx 36rpx;
+  background: #1166db;
+  color: #ffffff;
+  border-radius: 9999rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.2);
+}
+
+.save-btn.disabled {
+  opacity: 0.6;
+}
+
+/* 标题区 */
+.title-area {
+  background: #ffffff;
+  padding: 24rpx 32rpx 16rpx;
+  flex-shrink: 0;
+}
+
+.title-input {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.4;
+  min-height: 60rpx;
+}
+
+.title-placeholder {
+  color: #b8c2cc;
+  font-weight: 400;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+  padding-bottom: 8rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+}
+
+.meta-label {
+  font-size: 24rpx;
+  color: #9aa5b5;
+}
+
+.meta-value {
+  font-size: 24rpx;
+  color: #1166db;
+  font-weight: 500;
+}
+
+.meta-time {
+  font-size: 22rpx;
+  color: #b8c2cc;
+}
+
+/* 正文编辑区 */
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  flex: 1;
+  min-height: 0;
+  padding: 20rpx 32rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.content-textarea {
+  width: 100%;
+  min-height: 600rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #1a1a1a;
+  box-sizing: border-box;
+}
+
+.content-placeholder {
+  color: #b8c2cc;
+  font-size: 28rpx;
+  line-height: 1.8;
+}
+
+/* 预览态 */
+.preview-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.preview-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #1a1a1a;
+  min-height: 600rpx;
+}
+
+/* 底部工具栏 */
+.toolbar {
+  background: #ffffff;
+  border-top: 1rpx solid #eef2f7;
+  padding: 16rpx 0 calc(16rpx + env(safe-area-inset-bottom));
+  flex-shrink: 0;
+}
+
+.toolbar-scroll {
+  white-space: nowrap;
+  padding: 0 24rpx;
+}
+
+.tool-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 88rpx;
+  margin-right: 16rpx;
+  background: #F6F9FC;
+  border-radius: 16rpx;
+  vertical-align: middle;
+}
+
+.tool-item:active {
+  background: #eaf3ff;
+}
+
+.tool-bold {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.tool-icon {
+  font-size: 32rpx;
+  color: #1166db;
+  line-height: 1;
+}
+
+.tool-label {
+  font-size: 20rpx;
+  color: #6b7280;
+  margin-top: 4rpx;
+}
+
+.color-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  margin-bottom: 6rpx;
+}
+
+/* 公式面板 */
+.formula-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.formula-panel {
+  background: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  height: 78vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.formula-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #eef2f7;
+  flex-shrink: 0;
+}
+
+.formula-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.formula-close {
+  font-size: 44rpx;
+  color: #9aa5b5;
+  line-height: 1;
+}
+
+.formula-tabs {
+  white-space: nowrap;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #eef2f7;
+  flex-shrink: 0;
+}
+
+.formula-tab {
+  display: inline-block;
+  padding: 10rpx 24rpx;
+  margin-right: 12rpx;
+  background: #F6F9FC;
+  border-radius: 9999rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.formula-tab.active {
+  background: #1166db;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.formula-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.formula-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.formula-item {
+  width: calc(25% - 12rpx);
+  background: #F6F9FC;
+  border-radius: 16rpx;
+  padding: 20rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.formula-item:active {
+  background: #eaf3ff;
+}
+
+.formula-item-label {
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-bottom: 6rpx;
+}
+
+.formula-item-preview {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.formula-input-wrap {
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #eef2f7;
+  flex-shrink: 0;
+}
+
+.formula-input-label {
+  font-size: 22rpx;
+  color: #9aa5b5;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.formula-input {
+  width: 100%;
+  min-height: 80rpx;
+  background: #F6F9FC;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: #1a1a1a;
+  box-sizing: border-box;
+}
+
+.formula-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 24rpx 24rpx;
+  flex-shrink: 0;
+}
+
+.formula-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 9999rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.formula-btn.cancel {
+  background: #F6F9FC;
+  color: #6b7280;
+}
+
+.formula-btn.confirm {
+  background: #1166db;
+  color: #ffffff;
+}

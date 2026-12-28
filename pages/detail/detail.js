@@ -323,5 +323,10 @@ Page({
   closeReview() { this.setData({ showReviewModal: false }); },
   onShareAppMessage() {
     return { title: `📝 ${this.data.noteTitle || '笔记详情'}`, path: `/pages/detail/detail?id=${this.data.noteId}` };
+  },
+  goToEditNote() {
+    wx.navigateTo({
+      url: `/pages/note-edit/note-edit?id=${this.data.noteId}`
+    });
   }
 });

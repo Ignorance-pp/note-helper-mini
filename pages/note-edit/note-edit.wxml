@@ -1,0 +1,127 @@
+<view class="editor-page">
+  <!-- 顶部栏 -->
+  <view class="editor-header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="header-right">
+      <view class="preview-toggle-btn" bindtap="togglePreview">
+        <text>{{showPreview ? '返回编辑' : '预览效果'}}</text>
+      </view>
+      <view class="save-btn {{saving ? 'disabled' : ''}}" bindtap="saveNote">
+        {{saving ? '保存中...' : (isEdit ? '保存' : '完成')}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑态 -->
+  <view class="editor-body" wx:if="{{!showPreview}}">
+    <!-- 标题 -->
+    <view class="title-area">
+      <input class="title-input" placeholder="请输入笔记标题（不填将自动生成）" placeholder-class="title-placeholder"
+        value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+      <view class="meta-row">
+        <view class="meta-item">
+          <text class="meta-label">分类：</text>
+          <text class="meta-value">{{courseName || '保存时自动归类'}}</text>
+        </view>
+        <text class="meta-time">{{currentTime}}</text>
+      </view>
+    </view>
+
+    <!-- 正文 -->
+    <view class="content-area">
+      <textarea
+        class="content-textarea"
+        placeholder="开始记录你的课堂笔记..."
+        placeholder-class="content-placeholder"
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="-1"
+        auto-height
+        show-confirm-bar="{{false}}"
+        cursor-spacing="100"
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- 预览态 -->
+  <scroll-view class="preview-body" wx:if="{{showPreview}}" scroll-y="true">
+    <view class="preview-card">
+      <rich-text nodes="{{previewNodes}}"></rich-text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部工具栏（仅编辑态显示） -->
+  <view class="toolbar" wx:if="{{!showPreview}}">
+    <scroll-view class="toolbar-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="tool-item" bindtap="insertBold">
+        <text class="tool-bold">B</text>
+      </view>
+      <view class="tool-item" bindtap="openFormulaPanel">
+        <text class="tool-icon">∑</text>
+        <text class="tool-label">公式</text>
+      </view>
+      <view class="tool-item" bindtap="insertColor" data-color="[红]">
+        <view class="color-dot" style="background:#ef4444;"></view>
+        <text class="tool-label">红</text>
+      </view>
+      <view class="tool-item" bindtap="insertColor" data-color="[蓝]">
+        <view class="color-dot" style="background:#3b82f6;"></view>
+        <text class="tool-label">蓝</text>
+      </view>
+      <view class="tool-item" bindtap="insertColor" data-color="[绿]">
+        <view class="color-dot" style="background:#22c55e;"></view>
+        <text class="tool-label">绿</text>
+      </view>
+      <view class="tool-item" bindtap="insertColor" data-color="[黄]">
+        <view class="color-dot" style="background:#eab308;"></view>
+        <text class="tool-label">黄</text>
+      </view>
+      <view class="tool-item" bindtap="chooseImage">
+        <text class="tool-icon">🖼</text>
+        <text class="tool-label">图片</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 公式面板 -->
+  <view class="formula-mask" wx:if="{{showFormulaPanel}}" bindtap="closeFormulaPanel">
+    <view class="formula-panel" catchtap="stopPropagation">
+      <view class="formula-header">
+        <text class="formula-title">公式</text>
+        <text class="formula-close" bindtap="closeFormulaPanel">×</text>
+      </view>
+
+      <scroll-view class="formula-tabs" scroll-x="true" show-scrollbar="false">
+        <view class="formula-tab {{formulaTab === 'common' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="common">常用公式</view>
+        <view class="formula-tab {{formulaTab === 'frac' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="frac">分数/根号</view>
+        <view class="formula-tab {{formulaTab === 'script' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="script">上下标</view>
+        <view class="formula-tab {{formulaTab === 'sum' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="sum">求和/积分</view>
+        <view class="formula-tab {{formulaTab === 'greek' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="greek">希腊字母</view>
+        <view class="formula-tab {{formulaTab === 'arrow' ? 'active' : ''}}" bindtap="switchFormulaTab" data-tab="arrow">箭头/符号</view>
+      </scroll-view>
+
+      <scroll-view class="formula-grid-scroll" scroll-y="true">
+        <view class="formula-grid">
+          <view class="formula-item" wx:for="{{formulaTemplates[formulaTab]}}" wx:key="label"
+            bindtap="insertFormulaTemplate" data-latex="{{item.latex}}">
+            <text class="formula-item-label">{{item.label}}</text>
+            <text class="formula-item-preview">{{item.preview}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="formula-input-wrap">
+        <text class="formula-input-label">公式编辑（可继续输入）</text>
+        <textarea class="formula-input" value="{{formulaDraft}}" bindinput="onFormulaInput"
+          placeholder="点击上方模板或输入 LaTeX" maxlength="300" auto-height></textarea>
+      </view>
+
+      <view class="formula-footer">
+        <view class="formula-btn cancel" bindtap="closeFormulaPanel">取消</view>
+        <view class="formula-btn confirm" bindtap="confirmFormula">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -190,5 +190,10 @@ Page({
     this.loadDataAndCourses().then(() => {
       wx.stopPullDownRefresh();
     });
+  },
+  goToCreateNote() {
+    wx.navigateTo({
+      url: '/pages/note-edit/note-edit'
+    });
   }
 });
