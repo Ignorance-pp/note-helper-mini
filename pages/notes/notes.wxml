@@ -1,16 +1,14 @@
 <view class="container">
-   <!-- 顶部标题 -->
-   <view class="page-header">
+  <view class="page-header">
     <text class="page-title">我的笔记</text>
     <view class="header-right-actions">
       <text class="page-subtitle">{{noteCount}} / {{totalCount}}</text>
       <view class="add-note-btn" bindtap="goToCreateNote">
-        <text class="add-note-text">+ 新建</text>
+        <text class="add-note-text">新建</text>
       </view>
     </view>
   </view>
 
-  <!-- 课程分类 -->
   <scroll-view class="course-tabs" scroll-x="true" enhanced="true" show-scrollbar="false">
     <view 
       class="course-tab {{selectedCourseId === item.id ? 'active' : ''}}"
@@ -22,7 +20,6 @@
     </view>
   </scroll-view>
 
-  <!-- 搜索框 -->
   <view class="search-box">
     <view class="search-icon"></view>
     <input 
@@ -34,7 +31,6 @@
     />
   </view>
   
-  <!-- 笔记列表 -->
   <view class="note-list">
     <view class="note-card" wx:for="{{filteredNotes}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
       <view class="note-title">{{item.title}}</view>
@@ -45,13 +41,16 @@
         </view>
         <text class="ai-tag" wx:if="{{item.aiGenerated == 1}}">AI生成</text>
       </view>
+      <view class="note-share-row" wx:if="{{item.hasShare}}">
+  <text class="share-metric">♥ {{item.likeCount || 0}}</text>
+  <text class="share-metric">★ {{item.favoriteCount || 0}}</text>
+</view>
       <view class="delete-btn" catchtap="deleteNote" data-id="{{item.id}}">
         <text class="delete-icon">×</text>
       </view>
     </view>
   </view>
 
-  <!-- 空状态 -->
   <view wx:if="{{filteredNotes.length === 0}}" class="empty-state">
     <view class="empty-icon"></view>
     <text class="empty-title">

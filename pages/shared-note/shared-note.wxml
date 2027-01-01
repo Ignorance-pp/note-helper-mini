@@ -20,8 +20,16 @@
 
   <view class="note-wrapper" wx:else>
     <view class="note-header">
-      <view class="header-tag">分享的笔记</view>
-      <text class="author-text">来自 {{note.author || '匿名用户'}}</text>
+      <view class="author-row">
+        <view class="author-avatar-wrap">
+          <image wx:if="{{isImageAvatar}}" class="author-avatar-img" src="{{avatarRaw}}" mode="aspectFill"></image>
+          <view wx:else class="author-avatar">{{authorInitial}}</view>
+        </view>
+        <view class="author-info">
+          <text class="author-name">{{note.author || '匿名用户'}}</text>
+          <text class="author-sub">分享的笔记</text>
+        </view>
+      </view>
     </view>
 
     <view class="title-section">
@@ -33,9 +41,67 @@
       </view>
     </view>
 
+    <view class="note-actions-bar">
+      <view class="action-pill {{liked ? 'active' : ''}}" bindtap="toggleLike">
+        <text class="action-icon">{{liked ? '♥' : '♡'}}</text>
+        <text class="action-text">{{likeCount || 0}}</text>
+      </view>
+      <view class="action-pill {{favorited ? 'active fav' : ''}}" bindtap="toggleFavorite">
+        <text class="action-icon">{{favorited ? '★' : '☆'}}</text>
+        <text class="action-text">{{favoriteCount || 0}}</text>
+      </view>
+      <view class="action-pill">
+        <text class="action-icon">◌</text>
+        <text class="action-text">{{commentCount || 0}}</text>
+      </view>
+    </view>
+
     <view class="content-card">
       <view wx:for="{{note.parsedLines}}" wx:key="index" style="margin-bottom: 8rpx;">
         <rich-text nodes="{{item}}"></rich-text>
+      </view>
+    </view>
+
+    <!-- 讨论区 -->
+    <view class="discussion-section">
+      <view class="discussion-head">
+        <text class="discussion-title">讨论区</text>
+        <text class="discussion-count">{{commentCount || 0}} 条</text>
+      </view>
+
+      <view class="comment-list" wx:if="{{comments.length > 0}}">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="index">
+          <view class="comment-avatar">{{item.authorInitial || '学'}}</view>
+          <view class="comment-body">
+            <view class="comment-top">
+              <text class="comment-author">{{item.authorName || '匿名用户'}}</text>
+              <text class="comment-time">{{item.createTime}}</text>
+            </view>
+            <text class="comment-content">{{item.content}}</text>
+            <view class="comment-bottom" wx:if="{{item.isMine}}">
+              <text class="comment-delete" bindtap="deleteComment" data-id="{{item.id}}" data-index="{{index}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="comment-empty" wx:else>
+        <text>还没有讨论，来发表第一条看法吧</text>
+      </view>
+
+      <view class="comment-input-row">
+        <input
+          class="comment-input"
+          placeholder="写下你的讨论..."
+          placeholder-class="input-placeholder"
+          value="{{commentInput}}"
+          bindinput="handleCommentInput"
+          confirm-type="send"
+          bindconfirm="submitComment"
+        />
+        <view class="comment-send {{commentInput ? 'active' : ''}}" bindtap="submitComment">
+          <text>{{isSubmittingComment ? '发送中' : '发送'}}</text>
+        </view>
       </view>
     </view>
 
@@ -47,10 +113,8 @@
   </view>
 </view>
 
-<!-- ✅ AI 悬浮球 -->
 <view class="ai-float-container" bindtap="toggleAiChat">
   <view class="pulse-ring"></view>
-  <!-- 动态颜色/样式类 -->
   <view class="ai-float-btn {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
     <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
     <view wx:else class="robot-face">
@@ -60,7 +124,6 @@
   </view>
 </view>
 
-<!-- ✅ AI 聊天面板 -->
 <view class="ai-chat-overlay" wx:if="{{showAiChat}}" bindtap="closeAiChat">
   <view class="ai-chat-panel" catchtap="stopPropagation">
     <view class="ai-chat-header">
@@ -72,9 +135,8 @@
       <view wx:if="{{aiMessages.length === 0}}" class="ai-welcome">
         <text>你好！我是 AI 助教。你可以问我关于这篇笔记的任何问题，比如：“这篇笔记的核心考点是什么？”</text>
       </view>
-      
+
       <view wx:for="{{aiMessages}}" wx:key="index" id="msg-{{index}}" class="ai-msg-row {{item.type}}">
-        <!-- AI 头像动态渲染 -->
         <view wx:if="{{item.type === 'ai'}}" class="msg-avatar {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
           <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
           <view wx:else class="robot-face-small">
@@ -82,7 +144,7 @@
             <view class="robot-eye-small"></view>
           </view>
         </view>
-        
+
         <view wx:if="{{item.type === 'user'}}" class="ai-bubble user-bubble">{{item.content}}</view>
         <view wx:else class="ai-bubble ai-bubble-ai"><rich-text nodes="{{item.parsedContent || item.content}}"></rich-text></view>
       </view>

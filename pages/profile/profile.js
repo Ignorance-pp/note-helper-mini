@@ -1,5 +1,6 @@
 // pages/profile/profile.js
 const request = require('../../utils/request');
+const shareStats = require('../../utils/shareStats');
 
 Page({
   data: {
@@ -7,84 +8,139 @@ Page({
     displayName: '未登录',
     userId: '',
     noteCount: 0,
-    avatarUrl: '',     
-    avatarText: '👤',  
+    continuousDays: 0,
+    totalLikes: 0,
+    totalFavorites: 0,
+    totalComments: 0,
+    avatarUrl: '',
+    avatarText: '用',
     isLoggedIn: false
   },
 
   onShow() {
-    // 先根据本地缓存快速渲染，防止白屏
     this.checkLoginStatus();
-    // 然后立刻请求后端，确保拿到最新修改的名字
-    this.fetchUserInfo();
+    wx.nextTick(() => {
+      this.fetchUserInfo();
+      this.loadShareStats();
+    });
   },
 
   checkLoginStatus() {
-    const token = wx.getStorageSync('token');
-    const username = wx.getStorageSync('username');
-    const userId = wx.getStorageSync('userId');
-    const localAvatar = wx.getStorageSync('avatar'); 
+    const token = wx.getStorageSync('token') || '';
+    const username = wx.getStorageSync('username') || '';
+    const userId = wx.getStorageSync('userId') || '';
+    const localAvatar = wx.getStorageSync('avatar') || '';
 
     if (token && username) {
-      const finalAvatar = (localAvatar && localAvatar.startsWith('http')) 
-          ? localAvatar 
-          : '/images/default-avatar.png';
+      const finalAvatar = (localAvatar && localAvatar.startsWith('http'))
+        ? localAvatar
+        : '/images/default-avatar.png';
 
       this.setData({
-        username: username,
+        username,
         displayName: this.formatName(username),
-        userId: userId || '',
-        avatarUrl: finalAvatar, 
-        avatarText: username.substring(0, 1).toUpperCase(), 
+        userId,
+        avatarUrl: finalAvatar,
+        avatarText: this.safeFirstChar(username),
         isLoggedIn: true
       });
-      this.getNoteCount();
+
+      wx.nextTick(() => this.getNoteCount());
     } else {
       this.clearLocalState();
     }
   },
 
-  // ✅ 新增：从后端拉取最新用户信息，确保修改后立刻同步
   async fetchUserInfo() {
-    const token = wx.getStorageSync('token');
+    const token = wx.getStorageSync('token') || '';
     if (!token) return;
-    
+
     try {
       const res = await request.get('/user/info');
-      if (res) {
-        const finalAvatar = (res.avatar && res.avatar.startsWith('http')) 
-            ? res.avatar 
-            : '/images/default-avatar.png';
+      if (res && typeof res === 'object') {
+        const finalAvatar = (res.avatar && String(res.avatar).startsWith('http'))
+          ? res.avatar
+          : '/images/default-avatar.png';
 
-        this.setData({
-          username: res.username,
-          displayName: this.formatName(res.username),
-          userId: res.id,
+        const name = (typeof res.username === 'string' && res.username)
+          ? res.username
+          : (this.data.username || '');
+
+        const streak = this.pickStreak(res);
+
+        const update = {
+          username: name || '未登录',
+          displayName: this.formatName(name),
+          userId: res.id || this.data.userId || '',
           avatarUrl: finalAvatar,
-          avatarText: res.username.substring(0, 1).toUpperCase()
-        });
-        // 同步更新本地缓存，保持一致
-        wx.setStorageSync('username', res.username);
+          avatarText: this.safeFirstChar(name)
+        };
+        if (streak !== null) update.continuousDays = streak;
+
+        this.setData(update);
+
+        if (name) wx.setStorageSync('username', name);
         wx.setStorageSync('avatar', finalAvatar);
       }
-    } catch (e) {
-      // 静默失败
-    }
+    } catch (e) {}
   },
 
-  // ✅ 修复：只有当真的是默认生成的乱码时，才截断；用户改过的名字就保留
+  async loadShareStats() {
+    const token = wx.getStorageSync('token') || '';
+    if (!token) {
+      this.setData({ totalLikes: 0, totalFavorites: 0, totalComments: 0 });
+      return;
+    }
+
+    let list = [];
+    try {
+      const res = await request.get('/share/my-list');
+      list = Array.isArray(res) ? res : [];
+    } catch (e) {
+      list = [];
+    }
+
+    const { totalLikes, totalFavorites, totalComments } = shareStats.aggregate(list);
+    this.setData({ totalLikes, totalFavorites, totalComments });
+  },
+
+  safeFirstChar(str) {
+    if (typeof str !== 'string' || !str.length) return '用';
+    return str.substring(0, 1).toUpperCase();
+  },
+
+  pickStreak(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    const keys = ['continuousDays', 'checkinDays', 'streakDays', 'continuousCheckIn', 'continuous', 'streak'];
+    for (let i = 0; i < keys.length; i++) {
+      const v = obj[keys[i]];
+      if (typeof v === 'number' && !isNaN(v)) return v;
+      if (typeof v === 'string' && v !== '' && !isNaN(Number(v))) return Number(v);
+    }
+    return null;
+  },
+
   formatName(name) {
-    if (!name) return '';
+    if (typeof name !== 'string' || !name) return '未登录';
     if (name.startsWith('wx_') && name.length > 15) {
       return '微信用户_' + name.slice(-4).toUpperCase();
     }
-    return name; // 用户改的名字，如"小木"，原样返回
+    return name;
   },
 
   clearLocalState() {
     this.setData({
-      username: '未登录', displayName: '未登录', userId: '', avatarUrl: '', avatarText: '👤',
-      noteCount: 0, isLoggedIn: false
+      username: '未登录',
+      displayName: '未登录',
+      userId: '',
+      avatarUrl: '',
+      avatarText: '用',
+      noteCount: 0,
+      continuousDays: 0,
+      totalLikes: 0,
+      totalFavorites: 0,
+      totalComments: 0,
+      isLoggedIn: false
     });
   },
 
@@ -93,10 +149,44 @@ Page({
       const res = await request.get('/note/list');
       const notes = Array.isArray(res) ? res : [];
       this.setData({ noteCount: notes.length });
+
+      if (this.data.continuousDays === 0) {
+        this.setData({ continuousDays: this.calcStreakFromNotes(notes) });
+      }
     } catch (e) {
       if (e && e.code === 401) this.clearLoginInfo();
       this.setData({ noteCount: 0 });
     }
+  },
+
+  calcStreakFromNotes(notes) {
+    if (!Array.isArray(notes) || notes.length === 0) return 0;
+    const daySet = new Set();
+    notes.forEach(n => {
+      const t = (n && (n.createTime || n.createdAt || n.createDate)) || '';
+      if (!t) return;
+      const d = String(t).slice(0, 10).replace(/\//g, '-');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) daySet.add(d);
+    });
+    if (daySet.size === 0) return 0;
+
+    const fmt = date => {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const today = new Date();
+    let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    if (!daySet.has(fmt(cursor))) cursor.setDate(cursor.getDate() - 1);
+
+    let streak = 0;
+    while (daySet.has(fmt(cursor))) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
   },
 
   clearLoginInfo() {
@@ -105,20 +195,9 @@ Page({
   },
 
   onAvatarError() {
-    console.warn('头像加载失败，清理死链并重新拉取');
     wx.removeStorageSync('avatar');
     this.setData({ avatarUrl: '/images/default-avatar.png' });
-    this.fetchUserInfo(); // 重新从后端拉真实头像
-  },
-
-  async fetchUserInfo() {
-    try {
-      const res = await request.get('/user/info');
-      if (res && res.avatar && res.avatar.startsWith('http')) {
-        wx.setStorageSync('avatar', res.avatar);
-        this.setData({ avatarUrl: res.avatar });
-      }
-    } catch (e) {}
+    this.fetchUserInfo();
   },
 
   goToEditProfile() {
@@ -126,27 +205,41 @@ Page({
     wx.navigateTo({ url: '/pages/edit-profile/edit-profile' });
   },
 
+  goToLiked() {
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
+    wx.switchTab({ url: '/pages/community/community?tab=liked' });
+  },
+
+  goToFavorited() {
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
+    wx.switchTab({ url: '/pages/community/community?tab=favorite' });
+  },
+
   goToMyNotes() {
     if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.switchTab({ url: '/pages/notes/notes' });
   },
+
   goToMyShares() {
     if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.navigateTo({ url: '/pages/share/share' });
   },
+
   goToStats() {
     if (!this.data.isLoggedIn) return this.goToLoginWithToast();
     wx.switchTab({ url: '/pages/stat/stat' });
   },
+
   goToLoginWithToast() {
     wx.showToast({ title: '请先登录', icon: 'none' });
     setTimeout(() => { wx.reLaunch({ url: '/pages/login/login' }); }, 1000);
   },
+
   logout() {
     wx.showModal({
       title: '退出登录',
       content: '确定要退出当前账号吗？',
-      success: (res) => {
+      success: res => {
         if (res.confirm) {
           this.clearLoginInfo();
           wx.showToast({ title: '已退出', icon: 'success' });
@@ -155,5 +248,11 @@ Page({
       }
     });
   },
-  goToLogin() { wx.reLaunch({ url: '/pages/login/login' }); }
+
+  goToLogin() { wx.reLaunch({ url: '/pages/login/login' }); },
+
+  goToWeeklyReport() {
+    if (!this.data.isLoggedIn) return this.goToLoginWithToast();
+    wx.showToast({ title: 'AI 学情周报即将上线', icon: 'none' });
+  }
 });

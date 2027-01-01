@@ -1,5 +1,4 @@
 <view class="editor-page">
-  <!-- 顶部栏 -->
   <view class="editor-header">
     <view class="header-left" bindtap="goBack">
       <text class="back-icon">‹</text>
@@ -14,9 +13,7 @@
     </view>
   </view>
 
-  <!-- 编辑态 -->
   <view class="editor-body" wx:if="{{!showPreview}}">
-    <!-- 标题 -->
     <view class="title-area">
       <input class="title-input" placeholder="请输入笔记标题（不填将自动生成）" placeholder-class="title-placeholder"
         value="{{title}}" bindinput="onTitleInput" maxlength="50" />
@@ -29,7 +26,6 @@
       </view>
     </view>
 
-    <!-- 正文 -->
     <view class="content-area">
       <textarea
         class="content-textarea"
@@ -45,14 +41,12 @@
     </view>
   </view>
 
-  <!-- 预览态 -->
   <scroll-view class="preview-body" wx:if="{{showPreview}}" scroll-y="true">
     <view class="preview-card">
       <rich-text nodes="{{previewNodes}}"></rich-text>
     </view>
   </scroll-view>
 
-  <!-- 底部工具栏（仅编辑态显示） -->
   <view class="toolbar" wx:if="{{!showPreview}}">
     <scroll-view class="toolbar-scroll" scroll-x="true" show-scrollbar="false">
       <view class="tool-item" bindtap="insertBold">
@@ -79,13 +73,12 @@
         <text class="tool-label">黄</text>
       </view>
       <view class="tool-item" bindtap="chooseImage">
-        <text class="tool-icon">🖼</text>
+        <text class="tool-icon">图</text>
         <text class="tool-label">图片</text>
       </view>
     </scroll-view>
   </view>
 
-  <!-- 公式面板 -->
   <view class="formula-mask" wx:if="{{showFormulaPanel}}" bindtap="closeFormulaPanel">
     <view class="formula-panel" catchtap="stopPropagation">
       <view class="formula-header">

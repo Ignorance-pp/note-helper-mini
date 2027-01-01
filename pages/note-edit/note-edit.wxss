@@ -10,7 +10,6 @@ page {
   background: #F6F9FC;
 }
 
-/* 顶部栏 */
 .editor-header {
   display: flex;
   justify-content: space-between;
@@ -35,6 +34,12 @@ page {
   line-height: 1;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
 .preview-toggle-btn {
   padding: 10rpx 24rpx;
   background: #eaf3ff;
@@ -42,7 +47,6 @@ page {
   border-radius: 9999rpx;
   font-size: 24rpx;
   font-weight: 500;
-  margin-right: 16rpx;
 }
 
 .save-btn {
@@ -59,7 +63,6 @@ page {
   opacity: 0.6;
 }
 
-/* 标题区 */
 .title-area {
   background: #ffffff;
   padding: 24rpx 32rpx 16rpx;
@@ -108,7 +111,6 @@ page {
   color: #b8c2cc;
 }
 
-/* 正文编辑区 */
 .editor-body {
   flex: 1;
   min-height: 0;
@@ -142,7 +144,6 @@ page {
   line-height: 1.8;
 }
 
-/* 预览态 */
 .preview-body {
   flex: 1;
   min-height: 0;
@@ -161,7 +162,6 @@ page {
   min-height: 600rpx;
 }
 
-/* 底部工具栏 */
 .toolbar {
   background: #ffffff;
   border-top: 1rpx solid #eef2f7;
@@ -216,7 +216,6 @@ page {
   margin-bottom: 6rpx;
 }
 
-/* 公式面板 */
 .formula-mask {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;

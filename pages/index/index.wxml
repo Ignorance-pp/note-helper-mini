@@ -2,30 +2,81 @@
   <!-- 顶部导航 -->
   <view class="chat-header">
     <view class="header-left">
-      <text class="header-title">AI 讲解助手</text>
-      <text class="header-subtitle">拍照提问，一键生成笔记</text>
+      <view class="title-row">
+        <view class="title-dot"></view>
+        <text class="header-title">AI 讲解助手</text>
+      </view>
+      <text class="header-subtitle">拍照提问 · 讲解知识点 · 一键生成笔记</text>
     </view>
     <view class="header-btn {{messages.length > 0 ? 'active' : ''}}" bindtap="endAndSaveConversation">
       <text>{{messages.length > 0 ? '生成笔记' : '开始'}}</text>
     </view>
   </view>
 
-  <!-- 对话区 -->
+  <!-- 对话滚动区 -->
   <scroll-view class="chat-content" scroll-y="true" scroll-with-animation="true">
-    <view class="welcome-banner">
-      <view class="welcome-icon {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
-        <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
-        <view wx:else class="robot-face-large">
-          <view class="robot-eye-large"></view>
-          <view class="robot-eye-large"></view>
+    <!-- AI 角色开场卡 -->
+    <view class="welcome-card">
+      <view class="welcome-glow"></view>
+
+      <view class="welcome-row">
+        <view class="avatar-halo">
+          <view class="ai-avatar {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
+            <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
+            <view wx:else class="robot-face-large">
+              <view class="robot-eye-large"></view>
+              <view class="robot-eye-large"></view>
+            </view>
+          </view>
+          <view class="online-dot"></view>
+        </view>
+
+        <view class="welcome-text">
+          <text class="welcome-title">你好，我是你的学习助手</text>
+          <text class="welcome-desc">上传课堂图片或直接提问，我来讲解并整理成结构笔记</text>
         </view>
       </view>
-      <text class="welcome-title">你好，我是你的学习助手</text>
-      <text class="welcome-desc">点击下方按钮上传图片，输入问题向我提问</text>
+
+      <view class="welcome-tags">
+        <view class="welcome-tag">拍照识题</view>
+        <view class="welcome-tag">知识点讲解</view>
+        <view class="welcome-tag">自动整理</view>
+      </view>
     </view>
 
+    <!-- 猜你想问 -->
+    <view class="quick-section" wx:if="{{messages.length === 0}}">
+      <view class="quick-section-head">
+        <view class="quick-head-left">
+          <view class="quick-head-dot"></view>
+          <text class="quick-section-title">猜你想问</text>
+        </view>
+        <text class="quick-section-sub">点击直接发送</text>
+      </view>
+
+      <view class="quick-list">
+        <view class="quick-row" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">
+          <view class="quick-badge">问</view>
+          <text class="quick-row-text">请帮我总结这张图的重点内容</text>
+          <text class="quick-row-arrow">›</text>
+        </view>
+
+        <view class="quick-row" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">
+          <view class="quick-badge">问</view>
+          <text class="quick-row-text">请结合我的历史笔记，解释这个知识点</text>
+          <text class="quick-row-arrow">›</text>
+        </view>
+
+        <view class="quick-row" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">
+          <view class="quick-badge">问</view>
+          <text class="quick-row-text">请根据图片内容，出一道选择题考考我</text>
+          <text class="quick-row-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
     <block wx:for="{{messages}}" wx:key="index">
-      <!-- user 消息 -->
       <view wx:if="{{item.type === 'user'}}" class="msg-row user-msg">
         <view class="user-msg-content">
           <view class="msg-images" wx:if="{{item.images && item.images.length > 0}}">
@@ -38,9 +89,8 @@
         </view>
       </view>
 
-      <!-- ai 消息 -->
       <view wx:else class="msg-row ai-msg">
-        <view class="avatar {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
+        <view class="ai-avatar small {{aiAvatarObj.type === 'default' ? aiAvatarObj.cls : ''}}" style="{{aiAvatarObj.style}}">
           <image wx:if="{{aiAvatarObj.type === 'img'}}" class="ai-float-img" src="{{aiAvatarObj.url}}" mode="aspectFill"></image>
           <view wx:else class="robot-face-small">
             <view class="robot-eye-small"></view>
@@ -55,22 +105,8 @@
     <view style="height: 20rpx;"></view>
   </scroll-view>
 
-  <!-- 底部输入区 -->
+  <!-- 底部悬浮输入胶囊 -->
   <view class="chat-input-area">
-    <!-- 快捷提问：输入行上方 -->
-    <scroll-view class="quick-prompts" scroll-x="true" show-scrollbar="false">
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请帮我总结这张图的重点内容">
-        <text class="prompt-chip-title">总结重点</text>
-      </view>
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请结合我的历史笔记，帮我解释一下这个知识点">
-        <text class="prompt-chip-title">结合笔记解释</text>
-      </view>
-      <view class="prompt-chip" bindtap="usePrompt" data-text="请根据图片内容，出一道选择题考考我">
-        <text class="prompt-chip-title">出题考我</text>
-      </view>
-    </scroll-view>
-
-    <!-- 图片预览 -->
     <view class="attachment-preview" wx:if="{{imagePaths.length > 0}}">
       <scroll-view class="preview-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
         <view class="preview-item" wx:for="{{imagePaths}}" wx:key="index">
@@ -89,7 +125,6 @@
       </view>
     </view>
 
-    <!-- 输入行：贴底 -->
     <view class="input-row">
       <view class="attach-btn" bindtap="takePhoto">
         <image class="attach-img" src="/images/icons/camera.png" mode="aspectFit"></image>

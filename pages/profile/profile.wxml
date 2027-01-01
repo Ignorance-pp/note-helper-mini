@@ -1,74 +1,138 @@
 <view class="container">
-  <!-- 用户卡片 -->
-  <view class="user-card">
-    <view class="card-bg-decor"></view>
-    
-    <view class="user-info">
-      <!-- 点击头像或昵称，统一跳转 -->
-      <view class="avatar-btn" bindtap="goToEditProfile">
-        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
-        <view wx:else class="avatar-circle">{{avatarText}}</view>
-      </view>
-
-      <view class="user-text" bindtap="goToEditProfile">
-        <view class="nickname-row">
-          <!-- ✅ 使用 displayName 显示格式化后的名字 -->
-          <text class="nickname-text text-ellipsis">{{displayName}}</text>
-        </view>
-        <text class="user-id" wx:if="{{userId}}">ID: {{userId}}</text>
-        <text class="user-id" wx:else>未登录</text>
-      </view>
-    </view>
-    
-    <!-- 数据统计块 -->
-    <view class="stat-row">
-      <view class="stat-item" bindtap="goToMyNotes">
-        <text class="stat-num">{{noteCount}}</text>
-        <text class="stat-label">笔记总数</text>
-      </view>
-      <view class="stat-divider"></view>
-      <view class="stat-item">
-        <text class="stat-num">--</text>
-        <text class="stat-label">连续打卡</text>
-      </view>
-    </view>
+  <view class="top-ambient">
+    <view class="ambient-orbit orbit-1"></view>
+    <view class="ambient-orbit orbit-2"></view>
+    <view class="ambient-planet planet-1"></view>
+    <view class="ambient-planet planet-2"></view>
+    <view class="star star-1"></view>
+    <view class="star star-2"></view>
+    <view class="star star-3"></view>
+    <view class="star star-4"></view>
   </view>
 
-  <!-- 已登录菜单 -->
-  <block wx:if="{{isLoggedIn}}">
-    <view class="menu-group">
-      <view class="menu-item" bindtap="goToMyNotes">
-        <view class="menu-icon-box bg-blue"><image class="menu-icon-img" src="/images/icons/note-active.png" mode="aspectFit"></image></view>
-        <text class="menu-text">我的笔记</text><text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" bindtap="goToMyShares">
-        <view class="menu-icon-box bg-green"><image class="menu-icon-img" src="/images/icons/share.png" mode="aspectFit"></image></view>
-        <text class="menu-text">我的分享</text><text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" bindtap="goToStats">
-        <view class="menu-icon-box bg-purple"><image class="menu-icon-img" src="/images/icons/stat-active.png" mode="aspectFit"></image></view>
-        <text class="menu-text">学习进度</text><text class="menu-arrow">›</text>
+  <view class="profile-content">
+    <view class="header-section">
+      <view class="user-row">
+        <view class="avatar-btn" bindtap="goToEditProfile">
+          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
+          <view wx:else class="avatar-circle">{{avatarText || '用'}}</view>
+        </view>
+
+        <view class="user-text" bindtap="goToEditProfile">
+          <text class="nickname-text text-ellipsis">{{displayName || '未登录'}}</text>
+          <text class="user-meta" wx:if="{{userId}}">ID: {{userId}}</text>
+          <text class="user-meta" wx:else>未登录</text>
+        </view>
       </view>
     </view>
 
-    <view class="menu-group">
-      <view class="menu-item" bindtap="goToEditProfile">
-        <view class="menu-icon-box bg-orange"><image class="menu-icon-img" src="/images/icons/user.png" mode="aspectFit"></image></view>
-        <text class="menu-text">编辑个人资料</text><text class="menu-arrow">›</text>
+    <block wx:if="{{isLoggedIn}}">
+      <view class="planet-card">
+        <view class="card-glow"></view>
+        <view class="card-line line-a"></view>
+        <view class="card-line line-b"></view>
+
+        <view class="planet-card-content">
+          <view class="hero-card-head">
+            <text class="hero-title">学习数据</text>
+            <text class="hero-sub">持续积累中</text>
+          </view>
+
+          <view class="hero-stats">
+            <view class="hero-stat">
+              <text class="hero-stat-num">{{noteCount}}</text>
+              <text class="hero-stat-label">笔记总数</text>
+            </view>
+            <view class="hero-stat-divider"></view>
+            <view class="hero-stat">
+              <text class="hero-stat-num">{{continuousDays}}</text>
+              <text class="hero-stat-label">连续打卡</text>
+            </view>
+          </view>
+
+          <view class="social-stats">
+            <view class="social-stat">
+              <text class="social-num">{{totalLikes}}</text>
+              <text class="social-label">获得点赞</text>
+            </view>
+            <view class="social-divider"></view>
+            <view class="social-stat">
+              <text class="social-num">{{totalFavorites}}</text>
+              <text class="social-label">获得收藏</text>
+            </view>
+            <view class="social-divider"></view>
+            <view class="social-stat">
+              <text class="social-num">{{totalComments}}</text>
+              <text class="social-label">参与讨论</text>
+            </view>
+          </view>
+
+          <view class="hero-entries">
+            <view class="hero-inner" bindtap="goToStats">
+              <view class="hero-inner-icon">
+                <image class="hero-inner-img" src="/images/icons/stat-active.png" mode="aspectFit"></image>
+              </view>
+              <view class="hero-inner-text">
+                <text class="hero-inner-title">查看学习进度</text>
+                <text class="hero-inner-desc">趋势、日历与课程分布</text>
+              </view>
+              <view class="hero-arrow">›</view>
+            </view>
+
+            <view class="hero-inner soon" bindtap="goToWeeklyReport">
+              <view class="hero-inner-icon soon-icon">
+                <view class="soon-ring"><view class="soon-dot"></view></view>
+              </view>
+              <view class="hero-inner-text">
+                <text class="hero-inner-title">AI 学情周报</text>
+                <text class="hero-inner-desc">即将上线 · 每周学习总结</text>
+              </view>
+              <view class="hero-arrow">›</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="list-card">
+        <view class="list-item" bindtap="goToLiked">
+          <view class="list-icon-box"><image class="list-icon-img" src="/images/icons/note-active.png" mode="aspectFit"></image></view>
+          <text class="list-text">我赞过的</text>
+          <text class="list-arrow">›</text>
+        </view>
+
+        <view class="list-item" bindtap="goToFavorited">
+          <view class="list-icon-box"><image class="list-icon-img" src="/images/icons/stat-active.png" mode="aspectFit"></image></view>
+          <text class="list-text">我收藏的</text>
+          <text class="list-arrow">›</text>
+        </view>
+
+        <view class="list-item" bindtap="goToMyShares">
+          <view class="list-icon-box"><image class="list-icon-img" src="/images/icons/share.png" mode="aspectFit"></image></view>
+          <text class="list-text">我的分享</text>
+          <text class="list-arrow">›</text>
+        </view>
+
+        <view class="list-item" bindtap="goToEditProfile">
+          <view class="list-icon-box"><image class="list-icon-img" src="/images/icons/user.png" mode="aspectFit"></image></view>
+          <text class="list-text">编辑个人资料</text>
+          <text class="list-arrow">›</text>
+        </view>
+
+        <view class="list-item" bindtap="logout">
+          <view class="list-icon-box"><image class="list-icon-img" src="/images/icons/logout.png" mode="aspectFit"></image></view>
+          <text class="list-text danger">退出当前账号</text>
+          <text class="list-arrow danger">›</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="need-login-box">
+      <view class="login-card">
+        <view class="login-icon-wrap"><view class="login-icon-inner"></view></view>
+        <text class="login-tip-title">登录后开启完整学习体验</text>
+        <text class="login-tip-desc">云端同步笔记、社区分享与学习进度</text>
+        <button class="login-cta" bindtap="goToLogin">立即登录 / 注册</button>
       </view>
     </view>
-
-    <view class="menu-group logout-group">
-      <view class="menu-item" bindtap="logout">
-        <view class="menu-icon-box danger"><image class="menu-icon-img" src="/images/icons/logout.png" mode="aspectFit"></image></view>
-        <text class="menu-text danger">退出当前账号</text><text class="menu-arrow danger">›</text>
-      </view>
-    </view>
-  </block>
-
-  <!-- 未登录状态 -->
-  <view wx:else class="need-login-box" style="margin-top: 60rpx;">
-    <text style="color:#9aa5b5; font-size:28rpx; display:block; margin-bottom:40rpx; text-align:center;">登录后即可享受完整的学习体验</text>
-    <button class="btn-primary" style="width: 80%; border-radius: 9999rpx;" bindtap="goToLogin">立即登录 / 注册</button>
   </view>
 </view>

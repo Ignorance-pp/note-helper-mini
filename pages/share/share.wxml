@@ -1,10 +1,8 @@
 <view class="container">
-  <!-- 顶部 -->
   <view class="page-header">
     <text class="page-title">我的分享</text>
   </view>
 
-  <!-- 统计 -->
   <view class="stats-card" wx:if="{{shareList.length > 0}}">
     <view class="stat-item">
       <text class="stat-num">{{shareList.length}}</text>
@@ -22,10 +20,9 @@
     </view>
   </view>
 
-  <!-- 分享列表 -->
   <view class="share-list">
     <view class="share-item" wx:for="{{shareList}}" wx:key="id">
-      <view class="share-info" bindtap="goToNote" data-noteid="{{item.noteId}}">
+      <view class="share-info" bindtap="goToNote" data-noteid="{{item.noteId}}" data-code="{{item.shareCode}}">
         <view class="share-title-row">
           <text class="share-title">{{item.noteTitle || '未命名笔记'}}</text>
           <text class="status-tag {{item.isExpired ? 'expired' : 'active'}}">
@@ -34,6 +31,9 @@
         </view>
         <view class="share-meta">
           <text class="meta-item">{{item.viewCount || 0}} 次浏览</text>
+          <text class="meta-item">· {{item.likeCount || 0}} 赞</text>
+          <text class="meta-item">· {{item.favoriteCount || 0}} 收藏</text>
+          <text class="meta-item">· {{item.commentCount || 0}} 讨论</text>
         </view>
         <view class="share-permission-row">
           <text class="permission-tag {{item.permission === 1 ? 'public' : 'private'}}">
@@ -51,7 +51,6 @@
     </view>
   </view>
 
-  <!-- 空状态 -->
   <view class="empty-state" wx:if="{{shareList.length === 0}}">
     <view class="empty-icon"></view>
     <text class="empty-title">还没有分享</text>
@@ -59,7 +58,6 @@
     <button class="btn-primary" bindtap="goToNotes">去笔记库</button>
   </view>
 
-  <!-- 底部提示 -->
   <view class="footer-tip" wx:if="{{shareList.length > 0}}">
     <text>公开到社区的笔记，其他用户可在学习社区看到</text>
   </view>

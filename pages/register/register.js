@@ -7,7 +7,10 @@ Page({
     captchaImage: '',  // 后端返回的图片 base64
     captchaUuid: '',   // ✅ 新增：必须保存后端给的 uuid
     isLoading: false,
-    agreed: false
+    agreed: false,
+    bgTapX: 50,
+    bgTapY: 50,
+    bgRipple: false
   },
 
   onLoad() {
@@ -84,6 +87,19 @@ Page({
         that.setData({ isLoading: false });
         wx.showToast({ title: '网络异常', icon: 'none' });
       }
+    });
+  },
+  onBgTap(e) {
+    const { clientX, clientY } = e.detail || {};
+    const win = wx.getWindowInfo ? wx.getWindowInfo() : { windowWidth: 375, windowHeight: 667 };
+    const x = clientX ? (clientX / win.windowWidth * 100) : 50;
+    const y = clientY ? (clientY / win.windowHeight * 100) : 50;
+    this.setData({ bgTapX: x, bgTapY: y, bgRipple: false }, () => {
+      setTimeout(() => this.setData({ bgRipple: true }), 20);
+      clearTimeout(this._rippleTimer);
+      this._rippleTimer = setTimeout(() => {
+        this.setData({ bgRipple: false });
+      }, 900);
     });
   }
 });

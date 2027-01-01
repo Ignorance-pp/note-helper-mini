@@ -4,7 +4,10 @@ Page({
     username: '',
     password: '',
     isLoading: false,
-    agreed: true
+    agreed: true,
+    bgTapX: 50,
+    bgTapY: 50,
+    bgRipple: false
   },
 
   handleUsername(e) { this.setData({ username: e.detail.value }); },
@@ -28,7 +31,6 @@ Page({
     if (username.length === 0) return wx.showToast({ title: '请输入账号', icon: 'none' });
 
     that.setData({ isLoading: true });
-    wx.showLoading({ title: '登录中...' });
     const app = getApp();
 
     wx.request({
@@ -36,7 +38,6 @@ Page({
       method: 'POST',
       data: { username: username, password: that.data.password },
       success(res) {
-        wx.hideLoading();
         that.setData({ isLoading: false });
 
         if (res.statusCode === 200 && res.data.code === 200) {
@@ -48,7 +49,6 @@ Page({
           if (data.avatar) wx.setStorageSync('avatar', data.avatar);
           else wx.removeStorageSync('avatar');
 
-          // ✅ 同步 AI 助教形象，退出重登后不丢失
           if (data.aiAvatar) wx.setStorageSync('aiAvatar', data.aiAvatar);
           else wx.removeStorageSync('aiAvatar');
 
@@ -59,7 +59,6 @@ Page({
         }
       },
       fail() {
-        wx.hideLoading();
         that.setData({ isLoading: false });
         wx.showToast({ title: '网络请求失败', icon: 'none' });
       }
@@ -73,7 +72,6 @@ Page({
     if (!that.data.agreed) return wx.showToast({ title: '请先勾选用户协议', icon: 'none' });
 
     that.setData({ isLoading: true });
-    wx.showLoading({ title: '授权中...' });
 
     wx.getUserProfile({
       desc: '用于完善用户资料',
@@ -104,38 +102,54 @@ Page({
                 wx.setStorageSync('userId', data.userId);
                 wx.setStorageSync('loginType', 'wx');
 
-                // ✅ 优先用后端返回的持久化头像；只有后端为空时才用微信临时头像兜底
                 const finalAvatar = data.avatar || userInfo.avatarUrl || '';
                 const finalName = data.username || userInfo.nickName || '微信用户';
                 wx.setStorageSync('username', finalName);
                 wx.setStorageSync('avatar', finalAvatar);
 
-                // ✅ 同步 AI 助教形象
                 if (data.aiAvatar) wx.setStorageSync('aiAvatar', data.aiAvatar);
                 else wx.removeStorageSync('aiAvatar');
 
-                wx.hideLoading();
                 that.setData({ isLoading: false });
                 wx.showToast({ title: '登录成功', icon: 'success' });
                 setTimeout(() => { wx.switchTab({ url: '/pages/index/index' }); }, 1500);
               } else {
-                wx.hideLoading();
                 that.setData({ isLoading: false });
                 wx.showToast({ title: resp.data.msg || '登录失败', icon: 'none' });
               }
             },
             fail: () => {
-              wx.hideLoading();
               that.setData({ isLoading: false });
               wx.showToast({ title: '网络异常', icon: 'none' });
             }
           });
+        } else {
+          that.setData({ isLoading: false });
+          wx.showToast({ title: '微信登录失败', icon: 'none' });
         }
+      },
+      fail: () => {
+        that.setData({ isLoading: false });
+        wx.showToast({ title: '微信登录失败', icon: 'none' });
       }
     });
   },
 
   goToRegister() {
     wx.navigateTo({ url: '/pages/register/register' });
+  },
+
+  onBgTap(e) {
+    const { clientX, clientY } = e.detail || {};
+    const win = wx.getWindowInfo ? wx.getWindowInfo() : { windowWidth: 375, windowHeight: 667 };
+    const x = clientX ? (clientX / win.windowWidth * 100) : 50;
+    const y = clientY ? (clientY / win.windowHeight * 100) : 50;
+    this.setData({ bgTapX: x, bgTapY: y, bgRipple: false }, () => {
+      setTimeout(() => this.setData({ bgRipple: true }), 20);
+      clearTimeout(this._rippleTimer);
+      this._rippleTimer = setTimeout(() => {
+        this.setData({ bgRipple: false });
+      }, 900);
+    });
   }
 });

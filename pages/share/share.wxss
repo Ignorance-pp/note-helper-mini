@@ -7,7 +7,6 @@ page {
   min-height: 100vh;
 }
 
-/* 页面标题 */
 .page-header {
   margin-bottom: 32rpx;
 }
@@ -19,7 +18,6 @@ page {
   letter-spacing: 0.5rpx;
 }
 
-/* 统计卡片 */
 .stats-card {
   display: flex;
   background: linear-gradient(135deg, #1166db 0%, #4d94ff 100%);
@@ -57,7 +55,6 @@ page {
   margin: 0 20rpx;
 }
 
-/* 分享列表 */
 .share-list {
   display: flex;
   flex-direction: column;
@@ -93,7 +90,6 @@ page {
   white-space: nowrap;
 }
 
-/* ✅ 状态标签：加 line-height，背景与文字高度匹配 */
 .status-tag {
   font-size: 22rpx;
   line-height: 1;
@@ -115,7 +111,6 @@ page {
   color: #ef4444;
 }
 
-/* 元信息 */
 .share-meta {
   display: flex;
   flex-wrap: wrap;
@@ -130,7 +125,6 @@ page {
   line-height: 1.4;
 }
 
-/* 权限行 */
 .share-permission-row {
   display: flex;
   align-items: center;
@@ -138,7 +132,6 @@ page {
   flex-wrap: wrap;
 }
 
-/* ✅ 权限标签：加 line-height */
 .permission-tag {
   font-size: 22rpx;
   line-height: 1;
@@ -165,7 +158,6 @@ page {
   line-height: 1.4;
 }
 
-/* 操作按钮 */
 .share-actions {
   display: flex;
   gap: 16rpx;
@@ -193,7 +185,6 @@ page {
   background: #fce4ec;
 }
 
-/* 空状态 */
 .empty-state {
   display: flex;
   flex-direction: column;

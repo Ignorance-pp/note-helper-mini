@@ -1,34 +1,76 @@
 page {
-  background: #F6F9FC;
+  background: #F2F5FA;
 }
 
+/* 不规则浅色渐变背景 */
 .container {
-  padding: 40rpx 32rpx 80rpx;
   min-height: 100vh;
+  padding: 40rpx 32rpx 80rpx;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse 520rpx 420rpx at 88% 2%, rgba(77, 148, 255, 0.16) 0%, rgba(77, 148, 255, 0) 70%),
+    radial-gradient(ellipse 480rpx 380rpx at 6% 18%, rgba(139, 92, 246, 0.10) 0%, rgba(139, 92, 246, 0) 72%),
+    radial-gradient(ellipse 600rpx 500rpx at 100% 48%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(ellipse 520rpx 420rpx at 0% 82%, rgba(17, 102, 219, 0.10) 0%, rgba(17, 102, 219, 0) 70%),
+    linear-gradient(180deg, #EEF3FB 0%, #F5F7FB 45%, #F2F5FA 100%);
 }
 
-/* 页面标题 */
+/* ===== 顶部标题 ===== */
 .page-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   margin-bottom: 32rpx;
 }
 
 .page-title {
-  font-size: 44rpx;
-  font-weight: 700;
-  color: #1a1a1a;
-  letter-spacing: 0.5rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #101828;
+  letter-spacing: -1rpx;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #101828 0%, #1D4ED8 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
 }
 
 .page-subtitle {
   font-size: 24rpx;
-  color: #9aa5b5;
-  font-weight: 500;
+  color: #8A94A6;
+  font-weight: 600;
+  font-family: 'DIN Alternate', -apple-system, sans-serif;
+  letter-spacing: 0.5rpx;
 }
 
-/* 课程分类 */
+/* 新建按钮：品牌蓝渐变胶囊 + 投影 */
+.add-note-btn {
+  padding: 14rpx 30rpx;
+  background: linear-gradient(135deg, #1166DB 0%, #4D94FF 100%);
+  border-radius: 9999rpx;
+  box-shadow: 0 8rpx 20rpx rgba(17, 102, 219, 0.28);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.add-note-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.22);
+}
+
+.add-note-text {
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+/* ===== 课程分类 Tab ===== */
 .course-tabs {
   white-space: nowrap;
   margin-bottom: 28rpx;
@@ -36,45 +78,56 @@ page {
 }
 
 .course-tab {
-  display: inline-block;
-  padding: 14rpx 36rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 34rpx;
+  height: 68rpx;
   margin-right: 16rpx;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1rpx solid rgba(255, 255, 255, 0.92);
   border-radius: 9999rpx;
   font-size: 26rpx;
-  color: #6b7280;
-  transition: all 0.2s;
-  box-shadow: 0 2rpx 8rpx rgba(17, 102, 219, 0.04);
+  color: #6B7588;
+  font-weight: 500;
+  transition: all 0.25s;
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+  box-shadow: 0 4rpx 14rpx rgba(17, 102, 219, 0.06);
 }
 
 .course-tab.active {
-  background: #1166db;
+  background: linear-gradient(135deg, #1166DB 0%, #4D94FF 100%);
   color: #ffffff;
-  font-weight: 500;
-  box-shadow: 0 4rpx 16rpx rgba(17, 102, 219, 0.25);
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: 0 8rpx 22rpx rgba(17, 102, 219, 0.30);
 }
 
 .course-tab:last-child {
   margin-right: 0;
 }
 
-/* 搜索框 */
+/* ===== 搜索框 ===== */
 .search-box {
   position: relative;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1rpx solid rgba(255, 255, 255, 0.95);
   border-radius: 9999rpx;
   padding: 0 32rpx;
   height: 88rpx;
   margin-bottom: 32rpx;
   display: flex;
   align-items: center;
-  box-shadow: 0 2rpx 12rpx rgba(17, 102, 219, 0.04);
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+  box-shadow: 0 6rpx 20rpx rgba(17, 102, 219, 0.06);
 }
 
 .search-icon {
   width: 28rpx;
   height: 28rpx;
-  border: 3rpx solid #9aa5b5;
+  border: 3rpx solid #8A94A6;
   border-radius: 50%;
   position: relative;
   flex-shrink: 0;
@@ -88,7 +141,7 @@ page {
   bottom: -6rpx;
   width: 12rpx;
   height: 3rpx;
-  background: #9aa5b5;
+  background: #8A94A6;
   transform: rotate(45deg);
   border-radius: 2rpx;
 }
@@ -97,14 +150,14 @@ page {
   flex: 1;
   height: 100%;
   font-size: 28rpx;
-  color: #1a1a1a;
+  color: #101828;
 }
 
 .input-placeholder {
-  color: #b8c2cc;
+  color: #A6AEB8;
 }
 
-/* 笔记列表 */
+/* ===== 笔记列表 ===== */
 .note-list {
   display: flex;
   flex-direction: column;
@@ -113,24 +166,48 @@ page {
 
 .note-card {
   position: relative;
-  background: #ffffff;
-  border-radius: 24rpx;
-  padding: 32rpx;
-  box-shadow: 0 2rpx 12rpx rgba(17, 102, 219, 0.04);
-  transition: transform 0.15s;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1rpx solid rgba(255, 255, 255, 0.96);
+  border-radius: 28rpx;
+  padding: 34rpx 32rpx;
+  backdrop-filter: blur(18rpx);
+  -webkit-backdrop-filter: blur(18rpx);
+  box-shadow:
+    0 10rpx 30rpx rgba(17, 102, 219, 0.07),
+    0 2rpx 6rpx rgba(16, 24, 40, 0.03);
+  transition: transform 0.18s, box-shadow 0.18s;
+  overflow: hidden;
+}
+
+/* 卡片左上角淡蓝光晕，增加层次 */
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  left: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77, 148, 255, 0.10) 0%, rgba(77, 148, 255, 0) 70%);
+  pointer-events: none;
 }
 
 .note-card:active {
   transform: scale(0.985);
+  box-shadow:
+    0 6rpx 18rpx rgba(17, 102, 219, 0.10),
+    0 1rpx 4rpx rgba(16, 24, 40, 0.04);
 }
 
 .note-title {
+  position: relative;
   font-size: 32rpx;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-weight: 700;
+  color: #101828;
   line-height: 1.5;
-  margin-bottom: 20rpx;
-  padding-right: 60rpx;
+  margin-bottom: 22rpx;
+  padding-right: 72rpx;
+  letter-spacing: 0.2rpx;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -138,6 +215,7 @@ page {
 }
 
 .note-meta {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -154,57 +232,66 @@ page {
 
 .meta-text {
   font-size: 24rpx;
-  color: #9aa5b5;
+  color: #9AA5B5;
+  font-family: 'DIN Alternate', -apple-system, sans-serif;
+  letter-spacing: 0.2rpx;
 }
 
+/* 课程标签：浅蓝底品牌蓝字 */
 .course-tag {
   font-size: 22rpx;
-  color: #1166db;
-  background: #eaf3ff;
-  padding: 4rpx 16rpx;
+  color: #1166DB;
+  background: linear-gradient(135deg, #EAF3FF 0%, #DCEBFF 100%);
+  padding: 6rpx 18rpx;
   border-radius: 9999rpx;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1;
 }
 
+/* AI 标签：淡蓝玻璃描边 */
 .ai-tag {
-  background: #eaf3ff;
-  color: #1166db;
+  background: linear-gradient(135deg, #EEF4FF 0%, #E3EDFF 100%);
+  color: #1166DB;
   font-size: 22rpx;
-  font-weight: 500;
-  padding: 6rpx 16rpx;
+  font-weight: 600;
+  padding: 8rpx 18rpx;
   border-radius: 9999rpx;
+  line-height: 1;
+  border: 1rpx solid rgba(17, 102, 219, 0.12);
 }
 
+/* 删除按钮：低调圆形 */
 .delete-btn {
   position: absolute;
-  right: 20rpx;
-  top: 20rpx;
-  width: 48rpx;
-  height: 48rpx;
+  right: 18rpx;
+  top: 18rpx;
+  width: 52rpx;
+  height: 52rpx;
   border-radius: 50%;
-  background: #F6F9FC;
+  background: rgba(246, 249, 252, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
+  z-index: 2;
 }
 
 .delete-btn:active {
-  background: #fce4ec;
+  background: #FCE4EC;
 }
 
 .delete-icon {
   font-size: 32rpx;
-  color: #9aa5b5;
+  color: #9AA5B5;
   font-weight: 300;
   line-height: 1;
 }
 
 .delete-btn:active .delete-icon {
-  color: #ef4444;
+  color: #EF4444;
 }
 
-/* 空状态 */
+/* ===== 空状态 ===== */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -217,9 +304,10 @@ page {
   width: 160rpx;
   height: 160rpx;
   border-radius: 50%;
-  background: #eaf3ff;
+  background: linear-gradient(135deg, #EAF3FF 0%, #DCEBFF 100%);
   margin-bottom: 32rpx;
   position: relative;
+  box-shadow: 0 10rpx 28rpx rgba(17, 102, 219, 0.12);
 }
 
 .empty-icon::before {
@@ -230,7 +318,7 @@ page {
   transform: translate(-50%, -50%);
   width: 80rpx;
   height: 100rpx;
-  border: 4rpx solid #1166db;
+  border: 4rpx solid #1166DB;
   border-radius: 8rpx;
 }
 
@@ -242,36 +330,32 @@ page {
   transform: translate(-50%, -50%);
   width: 60rpx;
   height: 4rpx;
-  background: #1166db;
-  box-shadow: 0 12rpx 0 #1166db, 0 -12rpx 0 #1166db;
+  background: #1166DB;
+  box-shadow: 0 12rpx 0 #1166DB, 0 -12rpx 0 #1166DB;
 }
 
 .empty-title {
   font-size: 30rpx;
-  font-weight: 500;
-  color: #1a1a1a;
+  font-weight: 600;
+  color: #101828;
   margin-bottom: 12rpx;
 }
 
 .empty-desc {
   font-size: 24rpx;
-  color: #9aa5b5;
+  color: #9AA5B5;
   text-align: center;
-}.header-right-actions {
+  line-height: 1.6;
+}
+.note-share-row {
   display: flex;
-  align-items: center;
-  gap: 20rpx;
+  gap: 18rpx;
+  margin-top: 14rpx;
 }
 
-.add-note-btn {
-  padding: 10rpx 24rpx;
-  background: #1166db;
-  border-radius: 9999rpx;
-  box-shadow: 0 4rpx 12rpx rgba(17, 102, 219, 0.2);
-}
-
-.add-note-text {
-  color: #ffffff;
+.share-metric {
   font-size: 24rpx;
-  font-weight: 500;
+  color: #8A94A6;
+  font-family: 'DIN Alternate', -apple-system, sans-serif;
+  font-weight: 600;
 }

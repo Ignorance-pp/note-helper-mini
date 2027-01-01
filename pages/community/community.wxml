@@ -1,53 +1,110 @@
 <view class="container">
-  <!-- 顶部 -->
   <view class="page-header">
     <text class="page-title">学习社区</text>
-    <text class="page-subtitle">{{filteredNotes.length}} 篇公开笔记</text>
+    <text class="page-subtitle">{{displayNotes.length}} 篇公开笔记</text>
   </view>
 
-  <!-- 搜索 -->
+  <view class="tab-row">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{currentTab === 'liked' ? 'active' : ''}}" bindtap="switchTab" data-tab="liked">我赞过</view>
+    <view class="tab-item {{currentTab === 'favorite' ? 'active' : ''}}" bindtap="switchTab" data-tab="favorite">我收藏</view>
+  </view>
+
   <view class="search-box">
     <view class="search-icon"></view>
-    <input 
-      class="search-input" 
-      placeholder="搜索笔记标题、内容或作者" 
+    <input
+      class="search-input"
+      placeholder="搜索笔记标题、内容或作者"
       placeholder-class="input-placeholder"
       bindinput="handleSearchInput"
+      value="{{searchKeyword}}"
       confirm-type="search"
     />
+    <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">
+      <text class="search-clear-icon">×</text>
+    </view>
   </view>
 
-  <!-- 笔记列表 -->
-  <view class="note-list">
-    <view class="note-card" wx:for="{{filteredNotes}}" wx:key="shareId" 
+  <view class="skeleton-list" wx:if="{{loading && notes.length === 0}}">
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="sk-row"><view class="sk-avatar"></view><view class="sk-author"></view></view>
+      <view class="sk-title"></view>
+      <view class="sk-line"></view>
+      <view class="sk-line short"></view>
+    </view>
+  </view>
+
+  <view class="note-list" wx:elif="{{displayNotes.length > 0}}">
+    <view class="note-card" wx:for="{{displayNotes}}" wx:key="shareId"
           bindtap="goToDetail" data-code="{{item.shareCode}}">
       <view class="author-row">
-        <view class="author-avatar">{{item.authorAvatar}}</view>
-        <view class="author-info">
-          <text class="author-name">{{item.authorName}}</text>
-          <text class="publish-time">{{item.createTime}}</text>
+        <view class="author-avatar-wrap">
+          <image wx:if="{{item.isImageAvatar}}" class="author-avatar-img" src="{{item.avatarRaw}}" mode="aspectFill"></image>
+          <view wx:else class="author-avatar">{{item.authorInitial}}</view>
         </view>
+        <view class="author-info">
+          <text class="author-name">{{item.authorName || '匿名用户'}}</text>
+          <text class="publish-time">{{item.shortTime || item.createTime}}</text>
+        </view>
+        <view class="author-arrow">›</view>
       </view>
+
       <view class="note-title">{{item.title}}</view>
-      <view class="note-preview">{{item.content}}</view>
+      <view class="note-preview">{{item.previewText || item.content}}</view>
+
       <view class="note-footer">
-        <image class="view-icon" src="/images/icons/eye.png" mode="aspectFit"></image>
-        <text class="view-count">{{item.viewCount || 0}} 次浏览</text>
-        <text class="read-more">查看详情 ›</text>
+        <view class="view-count">
+          <image class="view-icon" src="/images/icons/eye.png" mode="aspectFit"></image>
+          <text>{{item.viewCount || 0}}</text>
+        </view>
+
+        <view class="footer-actions">
+          <view class="action-pill {{item.liked ? 'active' : ''}}" catchtap="toggleLike" data-share-id="{{item.shareId}}" data-index="{{index}}">
+            <text class="action-icon">{{item.liked ? '♥' : '♡'}}</text>
+            <text class="action-count">{{item.likeCount || 0}}</text>
+          </view>
+          <view class="action-pill {{item.favorited ? 'active fav' : ''}}" catchtap="toggleFavorite" data-share-id="{{item.shareId}}" data-index="{{index}}">
+            <text class="action-icon">{{item.favorited ? '★' : '☆'}}</text>
+            <text class="action-count">{{item.favoriteCount || 0}}</text>
+          </view>
+          <view class="action-pill comment-pill">
+            <text class="action-icon">◌</text>
+            <text class="action-count">{{item.commentCount || 0}}</text>
+          </view>
+          <view class="read-more"><text>查看</text><text class="read-more-arrow">›</text></view>
+        </view>
       </view>
     </view>
   </view>
 
-  <!-- 加载更多 -->
-  <view class="load-more" wx:if="{{hasMore && filteredNotes.length > 0}}" bindtap="loadMore">
-    <text>加载更多</text>
+  <view class="empty-state" wx:elif="{{!loading && searchKeyword}}">
+    <view class="empty-icon search-empty-icon"></view>
+    <text class="empty-title">没有找到匹配的笔记</text>
+    <text class="empty-desc">试试其他关键词，或清空搜索查看全部</text>
+    <button class="btn-primary empty-btn" bindtap="clearSearch">清空搜索</button>
   </view>
 
-  <!-- 空状态 -->
-  <view class="empty-state" wx:if="{{!loading && filteredNotes.length === 0}}">
+  <view class="empty-state" wx:elif="{{!loading && currentTab !== 'all' && displayNotes.length === 0}}">
+    <view class="empty-icon"></view>
+    <text class="empty-title">{{currentTab === 'liked' ? '还没有赞过的笔记' : '还没有收藏的笔记'}}</text>
+    <text class="empty-desc">去社区逛逛，发现优质学习笔记</text>
+    <button class="btn-primary empty-btn" bindtap="switchTab" data-tab="all">去逛社区</button>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading && displayNotes.length === 0}}">
     <view class="empty-icon"></view>
     <text class="empty-title">还没有公开的笔记</text>
-    <text class="empty-desc">去笔记库分享你的第一篇笔记</text>
-    <button class="btn-primary" bindtap="goToNotes">去笔记库</button>
+    <text class="empty-desc">分享你的第一篇笔记，和大家一起学习</text>
+    <button class="btn-primary empty-btn" bindtap="goToNotes">去我的笔记</button>
+  </view>
+
+  <view class="load-more" wx:if="{{displayNotes.length > 0}}">
+    <view class="load-more-btn" wx:if="{{hasMore && !loadingMore}}" bindtap="loadMore"><text>加载更多</text></view>
+    <view class="load-more-loading" wx:elif="{{loadingMore}}">
+      <view class="mini-spinner"></view><text>加载中...</text>
+    </view>
+    <view class="load-more-end" wx:else>
+      <view class="end-line"></view><text>没有更多了</text><view class="end-line"></view>
+    </view>
   </view>
 </view>
